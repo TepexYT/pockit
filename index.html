@@ -9,7 +9,7 @@
 <meta property="og:description" content="Free classroom quiz games: Classic, Lava Rise, Patch Party and Pickpocket. Students join with a Game ID on any device.">
 <meta name="claude:search" content="Pockit, a classroom quiz game prototype with its own denim-and-stitching look. Home page with a Game ID join box, a simple log in page with Continue with Google, teacher pockets (question sets shown as jeans back pockets that can carry a custom cover image), a Discover page of public pockets, a question editor, a game mode picker with Classic and Lava Rise, and live games that run either as a practice round with bots (projector and Chromebook side by side) or as a real game across devices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --den:#2f4b8f;--dend:#1f3266;--denl:#4a6bb5;--st:#ffc83d;--std:#d9a21a;--cream:#fbf5ea;--paper:#fffdf8;--ink:#1b1f3b;--mut:#5d6079;--line:#e7ddcb;
@@ -18,8 +18,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;font-weight:500}
-h1,h2,h3,.lg{font-family:Fredoka,Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Lexend,system-ui,sans-serif;font-weight:500}
+h1,h2,h3,.lg{font-family:Lexend,Lexend,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
 a{color:var(--den)}
 button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:8px 18px;color:var(--ink);background:var(--st);box-shadow:0 4px 0 var(--std);position:relative;transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button.sew::after{content:"";position:absolute;inset:4px;border:2px dashed #1b1f3b40;border-radius:9px;pointer-events:none}
@@ -51,7 +51,7 @@ input,textarea{font:inherit;font-weight:700;font-size:16px;border:2px solid var(
 .label::after{content:"";position:absolute;inset:4px;border:1.5px dashed #1b1f3b33;border-radius:7px;pointer-events:none}
 .patch{position:relative;border-radius:16px}
 .patch::after{content:"";position:absolute;inset:7px;border:2.5px dashed #ffffff8c;border-radius:11px;pointer-events:none}
-.brand{font-family:Fredoka;font-weight:700;font-size:34px;line-height:1;color:var(--st);text-shadow:0 3px 0 var(--dend);cursor:pointer}
+.brand{font-family:Lexend;font-weight:700;font-size:34px;line-height:1;color:var(--st);text-shadow:0 3px 0 var(--dend);cursor:pointer}
 .topbar{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,36px) 20px;position:relative;flex-wrap:wrap}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:6px;border-bottom:2px dashed var(--st);opacity:.85}
 .topbar .sp{flex:1}
@@ -94,11 +94,11 @@ button:not(:disabled):active{transform:translateY(3px)}
 .dans button::before,.cqa div[data-k]::before{content:attr(data-sh);display:inline-block;margin-right:.6em;opacity:.75;font-size:.8em}
 .cqq.long,.dq.long{font-size:clamp(14px,2.6cqw,30px)!important}.cqq.vlong,.dq.vlong{font-size:clamp(12px,2.1cqw,24px)!important}
 .dans button.long,.cqa div.long{font-size:.78em}
-.devtoast{position:absolute;left:50%;top:14%;transform:translate(-50%,-20px);opacity:0;z-index:30;background:var(--ink);color:#fff;font:700 clamp(13px,2.6cqw,22px) Fredoka,sans-serif;padding:.6em 1.1em;border-radius:14px;box-shadow:0 8px 24px #0005;transition:opacity .25s,transform .25s cubic-bezier(.3,1.6,.6,1);pointer-events:none;max-width:86%;text-align:center}
+.devtoast{position:absolute;left:50%;top:14%;transform:translate(-50%,-20px);opacity:0;z-index:30;background:var(--ink);color:#fff;font:700 clamp(13px,2.6cqw,22px) Lexend,sans-serif;padding:.6em 1.1em;border-radius:14px;box-shadow:0 8px 24px #0005;transition:opacity .25s,transform .25s cubic-bezier(.3,1.6,.6,1);pointer-events:none;max-width:86%;text-align:center}
 .devtoast.on{opacity:1;transform:translate(-50%,0)}.devtoast.bad{background:#c2410c}.devtoast.good{background:#15803d}
 .steals button.shut{opacity:.5;pointer-events:none}.steals button.shut small::after{content:" (sewn shut)"}
 .lockbar{height:6px;border-radius:3px;background:#0002;margin:8px auto 0;width:60%;overflow:hidden}.lockbar i{display:block;height:100%;background:var(--yel);width:0}
-.devflash{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;pointer-events:none;opacity:0;transition:opacity .25s;font-family:Fredoka}
+.devflash{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqh;pointer-events:none;opacity:0;transition:opacity .25s;font-family:Lexend}
 .devflash.on{opacity:1}.devflash b{font-size:9cqw;color:#fff;text-shadow:0 .6cqh 0 #0004;animation:pop .5s cubic-bezier(.3,1.6,.6,1)}.devflash small{font-size:4cqw;color:#fff;font-weight:700}
 .devflash.melt{background:radial-gradient(circle,#ff6a2acc,#b8240fee)}.devflash.back{background:radial-gradient(circle,#4ade80cc,#15803dee)}
 body.fb #lgUser,body.fb #lgPass,body.fb #lgGo,body.fb #forgot,body.fb .lgform .or{display:none!important}
@@ -120,9 +120,9 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .hero p.sub{font-size:20px;opacity:.9;max-width:30ch;margin:14px 0 26px}
 .joinbox{display:flex;gap:10px;max-width:470px}
 .joinbox .tag{flex:1;padding:0 0 0 46px;display:flex;align-items:center;font-size:22px}
-.joinbox .tag input{border:0;background:transparent;font-family:Fredoka;font-weight:700;font-size:28px;color:var(--den);padding:14px 8px;letter-spacing:.06em}
+.joinbox .tag input{border:0;background:transparent;font-family:Lexend;font-weight:700;font-size:28px;color:var(--den);padding:14px 8px;letter-spacing:.06em}
 .joinbox .tag input::placeholder{color:#2f4b8f66}
-.joinbox button{font-family:Fredoka;font-weight:700;font-size:24px;padding:0 26px;min-height:64px}
+.joinbox button{font-family:Lexend;font-weight:700;font-size:24px;padding:0 26px;min-height:64px}
 .joinmsg{min-height:22px;margin-top:10px;font-size:14px;font-weight:700;color:#ffe08a}
 .teach{margin-top:18px;font-weight:700;opacity:.92}
 .teach a{color:var(--st);cursor:pointer}
@@ -133,7 +133,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .peek .pock{--s:72px;animation:bob 2.4s ease-in-out infinite}
 .peek .pock:nth-child(2){animation-delay:.3s;--s:84px}.peek .pock:nth-child(3){animation-delay:.6s}.peek .pock:nth-child(4){animation-delay:.9s;--s:64px}
 .bigpocket .front{position:absolute;inset:0;z-index:1}
-.float{position:absolute;z-index:2;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:34px;color:#fff;animation:bob 3s ease-in-out infinite}
+.float{position:absolute;z-index:2;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:Lexend;font-weight:700;font-size:34px;color:#fff;animation:bob 3s ease-in-out infinite}
 .float.a{left:2%;top:8%;background:var(--grn);transform:rotate(-10deg)}
 .float.b{right:4%;top:2%;background:var(--red);animation-delay:.5s}
 .float.c{right:0;top:44%;background:var(--blue);animation-delay:1s;width:52px;height:52px;font-size:26px}
@@ -144,7 +144,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
 .hstep{padding:22px;display:flex;flex-direction:column;gap:10px}
-.hstep .num{width:56px;height:56px;border-radius:50%;background:var(--st);display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:28px;color:var(--den);box-shadow:0 4px 0 var(--std)}
+.hstep .num{width:56px;height:56px;border-radius:50%;background:var(--st);display:flex;align-items:center;justify-content:center;font-family:Lexend;font-weight:700;font-size:28px;color:var(--den);box-shadow:0 4px 0 var(--std)}
 .hstep b{font-size:20px}
 .hstep span{color:var(--mut)}
 .foot{padding:26px clamp(16px,4vw,56px);text-align:center;font-size:14px;opacity:.85}
@@ -159,7 +159,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .scene .tiles{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,64px);gap:10px}
 .scene .tiles i{height:44px;border-radius:10px;display:block;animation:tilepop 2.8s ease-out infinite}
 .scene .tiles i:nth-child(1){background:var(--red)}.scene .tiles i:nth-child(2){background:var(--blue);animation-delay:.15s;outline:3px solid #fff}.scene .tiles i:nth-child(3){background:var(--yel);animation-delay:.3s}.scene .tiles i:nth-child(4){background:var(--grn);animation-delay:.45s}
-.scene .clock{position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;background:var(--st);color:var(--den);font-family:Fredoka;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 3px 0 var(--std)}
+.scene .clock{position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;background:var(--st);color:var(--den);font-family:Lexend;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 3px 0 var(--std)}
 .scene .clock::after{content:"";position:absolute;inset:-6px;border:3px dashed #fff;border-radius:50%;animation:spin 6s linear infinite}
 .scene .pts{position:absolute;left:16px;top:16px;background:#fff;border-radius:8px;padding:2px 10px;font-weight:800;color:var(--grn);animation:bob 1.6s ease-in-out infinite}
 .scene .lv{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffcc3d,var(--tom) 30%,#d6290f);animation:rise 4s ease-in-out infinite}
@@ -168,29 +168,29 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .scene .side2{position:absolute;right:18%;bottom:58%;--s:30px}
 .scene .side3{position:absolute;left:18%;bottom:44%;--s:30px}
 .mcbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
-.mcbody b{font-family:Fredoka;font-weight:700;font-size:28px}
+.mcbody b{font-family:Lexend;font-weight:700;font-size:28px}
 .mcbody .cls{color:var(--blued)}.mcbody .lvt{color:#d6390f}
 .mcbody p{margin:0;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .chips span{background:var(--cream);border:1.5px dashed var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
 </style>
 <div class="page on" id="home">
-  <section class="hero denim">
+  <section class="hero">
     <div class="topbar" style="padding-left:0;padding-right:0;max-width:1180px;margin:0 auto">
       <span class="brand" data-go="home">Pockit</span><span class="sp"></span>
-      <a class="teachlink" data-go="discover" style="color:#fff;font-weight:800;cursor:pointer;margin-right:8px">Discover</a>
+      <a class="teachlink navlink" data-go="discover">Discover</a>
       <span id="homeAuth"></span>
     </div>
     <div class="in" style="margin-top:26px">
       <div>
-        <h1>Learn it.<br><em>Pocket it.</em></h1>
-        <p class="sub">Quiz games your class actually begs for. Answer right, climb, win.</p>
+        <h1>Learn it.<br>Pocket it.</h1>
+        <p class="sub">Free quiz games for your class. Students join on any device with a Game ID, no accounts needed.</p>
         <form class="joinbox" id="joinForm" autocomplete="off"><label class="tag"><span class="sr" style="position:absolute;left:-9999px">Game ID</span><input id="homeId" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="Game ID"></label><button class="sew" type="submit" aria-label="Join game">Join</button></form>
         <div class="joinmsg" id="joinMsg"></div>
-        <div class="teach">Teacher? <a id="homeSignup">Make a free account &rarr;</a></div>
+        <div class="teach">Teaching? <a id="homeSignup">Make your first set for free</a></div>
       </div>
       <div class="art" aria-hidden="true">
-        <div class="float a">&#10003;</div><div class="float b">?</div><div class="float c">&#9733;</div><div class="float d">A</div>
+        
         <div class="bigpocket">
           <div class="peek"><div class="pock" style="--c:#ff6b9a"><i></i></div><div class="pock" style="--c:#ffb703"><i></i></div><div class="pock" style="--c:#4cc9f0"><i></i></div><div class="pock" style="--c:#7ae582"><i></i></div></div>
           <svg class="front" viewBox="0 0 420 330"><path d="M10 96H410V250L210 326L10 250Z" fill="#4a6bb5"/><path d="M30 116H390V238L210 304L30 238Z" fill="none" stroke="#ffc83d" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/><circle cx="30" cy="116" r="8" fill="#c9a24b"/><circle cx="390" cy="116" r="8" fill="#c9a24b"/><path d="M10 96H410" stroke="#ffffff40" stroke-width="5"/></svg>
@@ -199,18 +199,18 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
     </div>
   </section>
   <section class="sect">
-    <h2>Pick a game</h2><p>Same questions, totally different games.</p>
+    <h2>Four ways to play</h2><p>One question set works in every game.</p>
     <div class="modes" id="homeModes"></div>
   </section>
   <section class="sect" style="padding-top:0">
-    <h2>Three steps. That's it.</h2><p>No student accounts. No setup.</p>
+    <h2>Up and running in a minute</h2><p>No student accounts and nothing to install.</p>
     <div class="steps">
-      <div class="hstep label"><span class="num">1</span><b>Make a pocket</b><span>Type questions or import from Quizlet.</span></div>
-      <div class="hstep label"><span class="num">2</span><b>Host it</b><span>Put the Game ID on the projector.</span></div>
-      <div class="hstep label"><span class="num">3</span><b>Kids hop in</b><span>They type the ID on any Chromebook.</span></div>
+      <div class="hstep label"><span class="num">1</span><b>Make a set</b><span>Type your questions or paste them from Quizlet.</span></div>
+      <div class="hstep label"><span class="num">2</span><b>Host a game</b><span>Pick a mode and put the Game ID on the board.</span></div>
+      <div class="hstep label"><span class="num">3</span><b>Students join</b><span>They type the ID or scan the code on any device.</span></div>
     </div>
   </section>
-  <div class="foot denim">Pockit &middot; made for classrooms &middot; free for teachers</div>
+  <div class="foot">Pockit is free for teachers. Students never need an account.</div>
 </div>
 
 <!-- ================= LOGIN ================= -->
@@ -222,7 +222,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .lgform{margin:auto;width:min(380px,100%);display:flex;flex-direction:column;gap:14px;padding:30px 0}
 .lgform h1{font-size:38px;text-align:center;color:var(--ink);margin-bottom:8px}
 .lgform input{padding:14px 16px;font-size:17px}
-.lgform .go{min-height:56px;font-family:Fredoka;font-weight:700;font-size:22px}
+.lgform .go{min-height:56px;font-family:Lexend;font-weight:700;font-size:22px}
 .or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}
 .or::before,.or::after{content:"";flex:1;border-top:1.5px dashed var(--line)}
 .gbtn{background:#fff;box-shadow:0 4px 0 var(--line);border:2px solid var(--line);min-height:56px;font-size:18px;color:var(--ink)}
@@ -247,19 +247,19 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
       <div class="roles" id="roles" hidden><button type="button" data-role="teacher" class="on"><span class="rart" data-art="teacher"></span>I'm a teacher<small>Make and host games</small></button><button type="button" data-role="student"><span class="rart" data-art="student"></span>I'm a student<small>Play and practice</small></button></div>
       <input id="lgUser" placeholder="Email or username" autocomplete="username" aria-label="Email or username">
       <input id="lgPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
-      <button class="go sew" type="submit" id="lgGo" disabled>Jump in</button>
+      <button class="go" type="submit" id="lgGo" disabled>Log in</button>
       <div class="or">or</div>
       <button type="button" class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gTxt">Continue with Google</span></button>
       <button type="button" class="lnk" id="forgot">Forgot your password?</button>
       <p class="lgnote pre">Preview: sign-in is pretend here. The real site at tepexyt.github.io/pockit uses real Google sign-in.</p><p class="lgnote real">Pockit uses your Google account. Students don't need one: they just type the Game ID.</p><p class="lgnote" id="lgMsg"></p>
     </form>
   </div>
-  <div class="lgR denim" aria-hidden="true">
+  <div class="lgR" aria-hidden="true">
     <div class="bigpocket">
       <div class="peek"><div class="pock" style="--c:#ff6b9a"><i></i></div><div class="pock" style="--c:#ffb703"><i></i></div><div class="pock" style="--c:#7ae582"><i></i></div></div>
       <svg class="front" viewBox="0 0 420 330"><path d="M10 96H410V250L210 326L10 250Z" fill="#4a6bb5"/><path d="M30 116H390V238L210 304L30 238Z" fill="none" stroke="#ffc83d" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/><circle cx="30" cy="116" r="8" fill="#c9a24b"/><circle cx="390" cy="116" r="8" fill="#c9a24b"/></svg>
     </div>
-    <h2>Every class fits in your pocket.</h2>
+    <h2>Every class fits in your pocket.</h2><p class="lgsub">Make a set once. Play it four different ways.</p>
   </div>
 </div>
 
@@ -281,7 +281,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .pkin.img .label{padding:5px 10px 6px;color:var(--ink);max-width:100%}
 .pkin.img .label b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkin.img .label small{color:var(--mut);opacity:1}
-.qpatch{width:50px;height:50px;border-radius:12px;background:var(--st);color:var(--den);font-family:Fredoka;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:0 3px 0 var(--std);position:relative}
+.qpatch{width:50px;height:50px;border-radius:12px;background:var(--st);color:var(--den);font-family:Lexend;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg);box-shadow:0 3px 0 var(--std);position:relative}
 .qpatch::after{content:"";position:absolute;inset:4px;border:2px dashed #1f326655;border-radius:9px}
 .pkin b{font-size:18px;line-height:1.15;font-weight:800}
 .pkin small{opacity:.8;font-size:13px}
@@ -290,22 +290,24 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .pkact .host{flex:1}
 .ic{min-height:42px;width:44px;padding:0;font-size:16px}
 .by{font-size:13px;color:var(--mut);margin-top:-4px}
-.pkadd{border:3px dashed #2f4b8f55;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:230px;color:var(--den);font-family:Fredoka;font-weight:700;font-size:22px;cursor:pointer;background:transparent;box-shadow:none}
+.pkadd{border:3px dashed #2f4b8f55;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:230px;color:var(--den);font-family:Lexend;font-weight:700;font-size:22px;cursor:pointer;background:transparent;box-shadow:none}
 .pkadd span{font-size:44px;line-height:1}
 #lastBox{max-width:1180px;margin:0 auto;width:100%;padding:10px clamp(16px,3vw,36px) 60px}
 #lastBox .label{padding:16px 20px}
 </style>
 <div class="page" id="dash">
-  <header class="topbar denim">
+  <aside class="side">
     <span class="brand" data-go="home">Pockit</span>
-    <nav class="tabs2"><a id="navSets" class="on">My pockets</a><a id="navDisc">Discover</a><a id="navHw">Homework</a><a id="navLast">Reports</a></nav>
+    <button class="create" id="createBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Create a set</button>
+    <nav class="tabs2"><a id="navSets" class="on" tabindex="0"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>My sets</span></a><a id="navDisc" tabindex="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Discover</span></a><a id="navHw" tabindex="0"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 20z"/><path d="M9 12h6M9 16h4"/></svg><span>Homework</span></a><a id="navLast" tabindex="0"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7"/></svg><span>Reports</span></a></nav>
     <span class="sp"></span>
-    <button class="sew" id="createBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>New pocket</button>
-    <span class="me-chip" id="meChip" title="Log out"></span>
-  </header>
-  <div class="hello"><h1 id="dashT">Your pockets</h1><p id="dashSub"></p></div>
-  <div class="rack" id="cards"></div>
-  <div id="lastBox" hidden></div>
+    <span class="me-chip" id="meChip" title="Log out" tabindex="0"></span>
+  </aside>
+  <main class="dmain">
+    <div class="hello"><h1 id="dashT">My sets</h1><p id="dashSub"></p></div>
+    <div class="rack" id="cards"></div>
+    <div id="lastBox" hidden></div>
+  </main>
 </div>
 
 <!-- ================= EDITOR ================= -->
@@ -339,13 +341,13 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
 .qc .qa span i{width:14px;height:14px;border-radius:4px;flex:none}
 .qc .qa span.ok{color:var(--ink);font-weight:800}
 .qc .qa span.ok::after{content:"✓";color:var(--grn);font-weight:900}
-.addq{border:3px dashed #2f4b8f55;border-radius:14px;padding:18px;text-align:center;color:var(--den);font-family:Fredoka;font-weight:700;font-size:22px;cursor:pointer;background:transparent;box-shadow:none}
+.addq{border:3px dashed #2f4b8f55;border-radius:14px;padding:18px;text-align:center;color:var(--den);font-family:Lexend;font-weight:700;font-size:22px;cursor:pointer;background:transparent;box-shadow:none}
 dialog{border:0;padding:0;border-radius:18px;background:var(--cream);color:var(--ink)}
 dialog::backdrop{background:#1b1f3bb0}
 #qm{width:min(980px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto}
 .dh{display:flex;align-items:center;gap:10px;padding:12px 16px 18px;flex-wrap:wrap;position:relative}
 .dh::after{content:"";position:absolute;left:0;right:0;bottom:6px;border-bottom:2px dashed var(--st)}
-.dh b{font-family:Fredoka;font-weight:700;font-size:24px}
+.dh b{font-family:Lexend;font-weight:700;font-size:24px}
 .dh .sp{flex:1}
 .dh .x{background:transparent;box-shadow:none;color:#fff;opacity:.85}
 .db{padding:16px}
@@ -364,16 +366,16 @@ dialog::backdrop{background:#1b1f3bb0}
 #imp textarea{min-height:180px;font-size:14px}
 </style>
 <div class="page" id="edit">
-  <header class="topbar denim"><span class="brand" data-go="dash">Pockit</span><span class="sp"></span><button class="clear" id="back1">Back</button><button class="sew" id="saveSet">Save pocket</button></header>
+  <header class="topbar"><span class="brand" data-go="dash">Pockit</span><span class="sp"></span><button class="ghost" id="back1">Back</button><button class="sew" id="saveSet">Save set</button></header>
   <div class="ewrap">
     <aside class="ecol">
       <div class="label">
-        <div class="pkbody" id="eCover"></div>
+        <div class="setcard ecov"><div class="cov" id="eCover"></div></div>
         <div class="coverbtns"><button class="ghost" id="coverBtn"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Cover</button><button class="ghost" id="coverDel" hidden>Remove</button></div>
         <input type="file" id="coverFile" accept="image/*" hidden>
-        <label for="title">Pocket name</label>
-        <input id="title" placeholder="Name your pocket">
-        <label class="toggle"><input type="checkbox" id="pubT"><span class="sw"></span><span>Public pocket<small>Anyone can find it in Discover. Covers get checked before they show up.</small></span></label>
+        <label for="title">Set name</label>
+        <input id="title" placeholder="Name your set">
+        <label class="toggle"><input type="checkbox" id="pubT"><span class="sw"></span><span>Public set<small>Anyone can find it in Discover. Covers get checked before they show up.</small></span></label>
         <button class="den" id="addQ"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Add question</button>
         <div class="imp">Import from</div>
         <button class="ghost" id="impBtn">Quizlet</button>
@@ -382,21 +384,21 @@ dialog::backdrop{background:#1b1f3bb0}
     <section class="elist">
       <h2 id="qCount">Questions</h2>
       <div id="qcards" style="display:flex;flex-direction:column;gap:12px"></div>
-      <button class="addq" id="addQ2">+ Add question</button>
+      <button class="addq" id="addQ2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add question</button>
     </section>
   </div>
   <dialog id="qm">
-    <div class="dh denim"><b id="mTitle">Question 1</b><span class="sp"></span><button class="x" id="mCancel">Cancel</button><button class="sew" id="mSave">Save question</button></div>
+    <div class="dh"><b id="mTitle">Question 1</b><span class="sp"></span><button class="x" id="mCancel">Cancel</button><button class="sew" id="mSave">Save question</button></div>
     <div class="db">
       <textarea id="mq" maxlength="140" placeholder="Type your question here..."></textarea>
-      <div class="mrow"><div class="seg" id="mType" role="group" aria-label="Question type"><button type="button" data-t="mc" class="on">Multiple choice</button><button type="button" data-t="tf">True / False</button></div><label class="mtime">Time <select id="mTime" aria-label="Time for this question"><option value="0">Game default</option><option value="5">5 sec</option><option value="10">10 sec</option><option value="20">20 sec</option><option value="30">30 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></label><button type="button" class="ghost" id="mImgBtn">&#128444; Add image</button><input type="file" id="mImgFile" accept="image/*" hidden></div>
+      <div class="mrow"><div class="seg" id="mType" role="group" aria-label="Question type"><button type="button" data-t="mc" class="on">Multiple choice</button><button type="button" data-t="tf">True / False</button></div><label class="mtime">Time <select id="mTime" aria-label="Time for this question"><option value="0">Game default</option><option value="5">5 sec</option><option value="10">10 sec</option><option value="20">20 sec</option><option value="30">30 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></label><button type="button" class="ghost" id="mImgBtn"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l5-5 4 4 2.5-2.5 3.5 3.5"/></svg>Add image</button><input type="file" id="mImgFile" accept="image/*" hidden></div>
       <div class="mimg" id="mImg" hidden><img alt="Question image"><button type="button" class="ghost" id="mImgDel">Remove image</button></div>
       <div class="mans" id="mans"></div>
       <p class="mhint" id="mhint">Tap the circle on the right answer. Answers 3 and 4 are optional.</p>
     </div>
   </dialog>
   <dialog id="imp">
-    <div class="dh denim"><b>Import from Quizlet</b><span class="sp"></span><button class="x" id="impNo">Cancel</button><button class="sew" id="impGo">Add questions</button></div>
+    <div class="dh"><b>Import from Quizlet</b><span class="sp"></span><button class="x" id="impNo">Cancel</button><button class="sew" id="impGo">Add questions</button></div>
     <div class="db">
       <p>In Quizlet, open your set, choose Export and copy the text. Paste it below. Each card becomes a question, and the wrong answers are picked from your other cards.</p>
       <textarea id="impText" placeholder="photosynthesis&#9;how plants make food from sunlight"></textarea>
@@ -409,56 +411,59 @@ dialog::backdrop{background:#1b1f3bb0}
 #hostset{min-height:100vh;align-items:flex-start;justify-content:center;padding:30px 16px}
 .hs{width:min(860px,100%);display:flex;flex-direction:column;gap:16px}
 .hs .htop{display:flex;align-items:center;gap:12px}
-.hs .htop .tag{font-size:20px;font-family:Fredoka;font-weight:700;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs .htop .tag{font-size:20px;font-family:Lexend;font-weight:700;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs .htop .sp{flex:1}
 .hs h2{font-size:34px;text-shadow:0 3px 0 var(--dend)}
 .hs .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:640px){.hs .modes{grid-template-columns:minmax(0,1fr)}}
 .hs .opts{padding:18px;display:flex;flex-direction:column;gap:14px}
-.hs h3{font-size:14px;color:var(--mut);font-family:Rubik;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:-6px}
+.hs h3{font-size:14px;color:var(--mut);font-family:Lexend;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:-6px}
 .lens{display:flex;gap:12px;flex-wrap:wrap}
-.lens button{background:var(--cream);box-shadow:none;border:2px solid var(--line);font-family:Fredoka;font-weight:700;font-size:22px;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);border-radius:0;padding:10px 20px 10px 34px}
+.lens button{background:var(--cream);box-shadow:none;border:2px solid var(--line);font-family:Lexend;font-weight:700;font-size:22px;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);border-radius:0;padding:10px 20px 10px 34px}
 .lens button.on{background:var(--st);border-color:var(--std)}
-.lens button small{font-family:Rubik;font-size:13px;font-weight:700}
+.lens button small{font-family:Lexend;font-size:13px;font-weight:700}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1.5px dashed var(--line);padding:8px 0;font-size:16px;font-weight:700}
 .opt small{display:block;color:var(--mut);font-size:13px;font-weight:500}
 .opt input{width:24px;height:24px;accent-color:var(--den);flex:none}
 .gobtns{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
 @media(max-width:560px){.gobtns{grid-template-columns:1fr}}
-.gobtns button{min-height:64px;font-family:Fredoka;font-weight:700;font-size:21px;flex-direction:column;gap:0;line-height:1.1}
-.gobtns button small{font-family:Rubik;font-size:12px;font-weight:700;opacity:.8}
+.gobtns button{min-height:64px;font-family:Lexend;font-weight:700;font-size:21px;flex-direction:column;gap:0;line-height:1.1}
+.gobtns button small{font-family:Lexend;font-size:12px;font-weight:700;opacity:.8}
 .livenote{font-size:13px;color:var(--mut);margin:0}
 </style>
-<div class="page denim" id="hostset">
+<div class="page" id="hostset">
   <div class="hs">
-    <div class="htop"><span class="tag y" id="hsTitle">Host</span><span class="sp"></span><button class="clear" id="hsBack">Back</button></div>
-    <h2>Pick a game</h2>
-    <div class="modes" id="hsModes"></div>
+    <div class="htop"><button class="ghost" id="hsBack">Back</button><div class="hst"><small>Hosting</small><b id="hsTitle">Host</b></div></div>
+    <div class="hsgrid">
+    <div class="hsL"><h2>Choose a game mode</h2>
+    <div class="modes" id="hsModes"></div></div>
     <div class="label opts">
+      <div class="hsSel"><b id="hsModeName">Classic</b><p id="hsModeBlurb"></p></div>
       <h3 id="lenH">How long?</h3>
       <div class="lens" id="lens"></div>
       <div>
-        <label class="opt"><span>Players pick their own names<small>Turn off to give everyone a random fun name instead.</small></span><input type="checkbox" id="optNames" checked></label>
-        <label class="opt"><span>Late joining<small>Kids who show up late can still hop in.</small></span><input type="checkbox" id="optLate" checked></label>
+        <label class="opt"><span>Students choose their names<small>Turn off to give everyone a random name.</small></span><input type="checkbox" id="optNames" checked></label>
+        <label class="opt"><span>Allow late joining<small>Students can join after the game starts.</small></span><input type="checkbox" id="optLate" checked></label>
       </div>
       <p class="qinfo" id="qInfo"></p>
       <div class="gobtns">
-        <button class="ghost" id="practiceBtn">&#9654; Practice<small>you + bots on this screen</small></button>
-        <button class="sew" id="liveBtn">Host live<small>players join on their own devices</small></button>
+        <button class="ghost" id="practiceBtn">Practice<small>You and bots, on this screen</small></button>
+        <button class="sew" id="liveBtn">Host live game<small>Students join on their own devices</small></button>
       </div>
       <p class="livenote" id="liveNote"></p>
-      <button class="ghost hwb" id="hwBtn">&#128218; Assign as homework<small>students play solo on their own time, and you see every score</small></button>
+      <button class="ghost hwb" id="hwBtn">Assign as homework<small>Students play on their own time. You see every score.</small></button>
       <p class="livenote" id="hwNote"></p>
     </div>
+    </div>
   </div>
-  <dialog id="hwDlg"><div class="dh denim"><b>Homework</b><span class="sp"></span><button class="x" id="hwClose">Close</button></div><div class="db" id="hwBody"></div></dialog>
+  <dialog id="hwDlg"><div class="dh"><b>Homework</b><span class="sp"></span><button class="x" id="hwClose">Close</button></div><div class="db" id="hwBody"></div></dialog>
 </div>
 
 <!-- ================= LIVE (projector + chromebook) ================= -->
 <style>
 #live{height:100vh;flex-direction:column;background:var(--cream)}
 .strip{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:13px;flex-wrap:wrap;color:var(--mut)}
-.strip b{font-family:Fredoka;font-weight:700;font-size:20px;color:var(--den)}
+.strip b{font-family:Lexend;font-weight:700;font-size:20px;color:var(--den)}
 .strip .sp{flex:1}
 .strip button{min-height:32px;padding:4px 12px;font-size:13px}
 .tabs{display:none;gap:6px}
@@ -480,17 +485,17 @@ dialog::backdrop{background:#1b1f3bb0}
 .lob{flex:1;display:grid;grid-template-columns:38cqw minmax(0,1fr);min-height:0}
 .lobL{display:flex;flex-direction:column;justify-content:center;gap:2.6cqh;padding:4cqh 3cqw;border-right:2px dashed #ffc83d80}
 .lobL .brand{font-size:7cqh}
-.lobL .mode{font-family:Fredoka;font-weight:700;font-size:3.4cqh;color:#fff;opacity:.9}
+.lobL .mode{font-family:Lexend;font-weight:700;font-size:3.4cqh;color:#fff;opacity:.9}
 .bigtag{font-size:3.2cqh;padding:2.4cqh 2cqw 2.4cqh 5cqw;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);display:flex;flex-direction:column;gap:.6cqh}
 .bigtag::before{left:7%;width:1.6cqh;height:1.6cqh}
 .bigtag small{color:var(--mut);font-weight:700}
-.bigtag b{font-family:Fredoka;font-weight:700;font-size:9.5cqh;line-height:1;color:var(--den);letter-spacing:.03em}
+.bigtag b{font-family:Lexend;font-weight:700;font-size:9.5cqh;line-height:1;color:var(--den);letter-spacing:.03em}
 .qrrow{display:flex;align-items:center;gap:1.4cqw;font-size:2.3cqh;opacity:.9}.qrl{padding:.8cqh;display:flex}.qrl .qr{width:10cqh;height:10cqh;display:block}
 .lobL .row{display:flex;align-items:center;gap:1.6cqw;flex-wrap:wrap}
-.lobL .cnt{font-family:Fredoka;font-weight:700;font-size:4.4cqh;color:var(--st);flex:1}
-.lobL .cnt small{font-family:Rubik;font-size:2.2cqh;color:#fff;opacity:.8;display:block;font-weight:700}
-.lobL button{font-family:Fredoka;font-weight:700;font-size:4cqh;min-height:8cqh;padding:.6cqh 3cqw}
-.lobL .bots{font-family:Rubik;font-weight:800;font-size:2.2cqh;min-height:5cqh;padding:.4cqh 1.6cqw}
+.lobL .cnt{font-family:Lexend;font-weight:700;font-size:4.4cqh;color:var(--st);flex:1}
+.lobL .cnt small{font-family:Lexend;font-size:2.2cqh;color:#fff;opacity:.8;display:block;font-weight:700}
+.lobL button{font-family:Lexend;font-weight:700;font-size:4cqh;min-height:8cqh;padding:.6cqh 3cqw}
+.lobL .bots{font-family:Lexend;font-weight:800;font-size:2.2cqh;min-height:5cqh;padding:.4cqh 1.6cqw}
 .lobL .wait{font-size:2.3cqh;opacity:.85}
 .wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;justify-items:center;gap:3cqh 1cqw;padding:4cqh 2cqw;overflow:hidden}
 .wall .pp{--u:9cqh;animation:drop .45s cubic-bezier(.3,1.5,.6,1)}
@@ -498,7 +503,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .wall .pp.me .nm{background:var(--st);color:var(--ink);border-radius:4px;padding:0 .4cqw}
 .wall .empty{grid-column:1/-1;text-align:center;opacity:.6;font-size:2.6cqh;margin-top:20cqh}
 .big321{flex:1;display:flex;align-items:center;justify-content:center}
-.big321 div{width:46cqh;height:46cqh;border-radius:50%;background:var(--st);color:var(--den);display:flex;align-items:center;justify-content:center;font-family:Fredoka;font-weight:700;font-size:24cqh;line-height:1;position:relative;box-shadow:0 1.4cqh 0 var(--std)}
+.big321 div{width:46cqh;height:46cqh;border-radius:50%;background:var(--st);color:var(--den);display:flex;align-items:center;justify-content:center;font-family:Lexend;font-weight:700;font-size:24cqh;line-height:1;position:relative;box-shadow:0 1.4cqh 0 var(--std)}
 .big321 div::after{content:"";position:absolute;inset:2.4cqh;border:.6cqh dashed #1f326660;border-radius:50%}
 /* projector: classic */
 .cq{flex:1;display:flex;flex-direction:column;padding:3cqh 3cqw;gap:2.4cqh;min-height:0}
@@ -507,14 +512,14 @@ dialog::backdrop{background:#1b1f3bb0}
 .cqtop .sp{flex:1}
 .cqq{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:6cqh;font-weight:800;padding:2cqh 4cqw;line-height:1.15}
 .cqmid{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
-.timer{width:13cqh;height:13cqh;border-radius:50%;background:var(--st);color:var(--den);font-family:Fredoka;font-weight:700;font-size:6cqh;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 .8cqh 0 var(--std)}
+.timer{width:13cqh;height:13cqh;border-radius:50%;background:var(--st);color:var(--den);font-family:Lexend;font-weight:700;font-size:6cqh;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 .8cqh 0 var(--std)}
 .timer::after{content:"";position:absolute;inset:-1.2cqh;border:.5cqh dashed #fff;border-radius:50%;animation:spin 8s linear infinite}
-.answered{text-align:center;font-family:Fredoka;font-weight:700;font-size:6cqh;line-height:1}
-.answered small{display:block;font-family:Rubik;font-size:2.2cqh;font-weight:700;opacity:.85}
+.answered{text-align:center;font-family:Lexend;font-weight:700;font-size:6cqh;line-height:1}
+.answered small{display:block;font-family:Lexend;font-size:2.2cqh;font-weight:700;opacity:.85}
 .cqa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqh 1.4cqw;height:32cqh}
 .cqa div{animation:tileIn .4s cubic-bezier(.2,.9,.3,1.2) backwards;color:#fff;font-weight:800;font-size:3.6cqh;display:flex;align-items:center;padding:0 3cqw;gap:1.4cqw;transition:opacity .3s,transform .3s}
 .cqa div[data-c="0"]{background:var(--red)}.cqa div[data-c="1"]{background:var(--blue)}.cqa div[data-c="2"]{background:var(--yel);color:var(--ink)}.cqa div[data-c="3"]{background:var(--grn)}
-.cqa div .n{margin-left:auto;font-family:Fredoka;font-weight:700;font-size:4cqh;background:#ffffff30;border-radius:8px;padding:0 1cqw;display:none}
+.cqa div .n{margin-left:auto;font-family:Lexend;font-weight:700;font-size:4cqh;background:#ffffff30;border-radius:8px;padding:0 1cqw;display:none}
 .cqa.rev div{opacity:.35}.cqa.rev div.right{opacity:1;transform:scale(1.03)}.cqa.rev div .n{display:block}
 .cqa.rev div.right::before{content:"✓";font-size:4cqh}
 .stand{flex:1;display:flex;flex-direction:column;padding:3cqh 3cqw;min-height:0}
@@ -525,7 +530,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .bars .pock{--s:8cqh;margin-bottom:-2.4cqh}
 .bars .pf{width:100%;background:var(--denl);clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);display:flex;flex-direction:column;align-items:center;padding-top:2.6cqh;position:relative;transition:height .8s cubic-bezier(.3,1.3,.6,1);min-height:10cqh}
 .bars .pf::before{content:"";position:absolute;left:8%;right:8%;top:1.2cqh;border-top:.3cqh dashed var(--st)}
-.bars .pf b{font-family:Fredoka;font-weight:700;font-size:3.4cqh}
+.bars .pf b{font-family:Lexend;font-weight:700;font-size:3.4cqh}
 .bars .pf small{font-size:2cqh;font-weight:800;color:var(--st)}
 .bars .me .nm{background:var(--st);color:var(--ink);border-radius:4px;padding:0 .6cqw}
 .nextbar{display:flex;justify-content:flex-end;gap:1cqw;padding:1.4cqh 2cqw 0}
@@ -537,14 +542,14 @@ dialog::backdrop{background:#1b1f3bb0}
 .tower .volc.v1{left:-8%}.tower .volc.v2{right:-10%;height:30%;width:40%;background:#311a2c}
 .tower .volc::after{content:"";position:absolute;left:42%;top:8%;width:16%;height:12%;background:radial-gradient(#ffb347,#ff5a1f00 70%);filter:blur(2px);animation:glowp 2.4s ease-in-out infinite alternate}
 @keyframes glowp{to{opacity:.4}}
-.hmark{position:absolute;left:1.2%;font:700 2cqh Fredoka;color:#ffffff70;z-index:1;transform:translateY(50%)}
+.hmark{position:absolute;left:1.2%;font:700 2cqh Lexend;color:#ffffff70;z-index:1;transform:translateY(50%)}
 .hmark::after{content:"";position:absolute;left:3.2cqw;top:50%;width:94cqw;border-top:1px dashed #ffffff22}
 .pillars{position:absolute;inset:0 3% 0 5%;z-index:2}
 .pillar{position:absolute;bottom:0;transform:translateX(-50%);transition:height 1s cubic-bezier(.25,1.3,.5,1);display:flex;flex-direction:column;align-items:center}
 .pillar .col{flex:1;width:100%;border-radius:.6cqh .6cqh 0 0;background:linear-gradient(90deg,#8c7a6b,#b3a08c 30%,#9c8977 60%,#6e5e51),repeating-linear-gradient(0deg,transparent 0 3.1cqh,#0000002e 3.1cqh 3.4cqh);background-blend-mode:multiply;box-shadow:inset 0 .5cqh 0 #d8c6b0,inset -.4cqw 0 0 #00000030}
 .pillar .cap{width:118%;height:1.4cqh;border-radius:.5cqh;background:#cdb9a2;box-shadow:0 .4cqh 0 #7d6b5c}
 .pillar .pock{--s:var(--ps,5cqh);margin-bottom:-.3cqh;transition:transform .3s}
-.pillar .tag2{position:absolute;bottom:calc(100% + var(--ps,5cqh) + .6cqh);font:800 1.7cqh Fredoka;color:#fff;background:#1b1f3bcc;border-radius:5px;padding:0 .5cqw;white-space:nowrap;max-width:14cqw;overflow:hidden;text-overflow:ellipsis}
+.pillar .tag2{position:absolute;bottom:calc(100% + var(--ps,5cqh) + .6cqh);font:800 1.7cqh Lexend;color:#fff;background:#1b1f3bcc;border-radius:5px;padding:0 .5cqw;white-space:nowrap;max-width:14cqw;overflow:hidden;text-overflow:ellipsis}
 .pillar.me .tag2{background:var(--st);color:var(--ink)}.pillar.me{z-index:3}
 .pillar.melted .pock{transform:translateY(120%) scale(.6);opacity:0}
 .pillar.melted .smoke{display:block}
@@ -563,21 +568,21 @@ dialog::backdrop{background:#1b1f3bb0}
 @keyframes ember{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(3cqw,-30cqh);opacity:0}}
 .tower.shake{animation:shake .5s}
 @keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
-.surgeban{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:6;font:700 6cqh Fredoka;color:#ffd45c;text-shadow:0 .5cqh 0 #7a1408,0 0 3cqh #ff6a2a;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.6,1)}
+.surgeban{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:6;font:700 6cqh Lexend;color:#ffd45c;text-shadow:0 .5cqh 0 #7a1408,0 0 3cqh #ff6a2a;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.6,1)}
 .surgeban.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .surgetag{background:#7a1408!important;color:#ffd45c!important}
 .hud{position:absolute;top:1.8cqh;left:0;display:flex;flex-direction:column;gap:1cqh;z-index:4;align-items:flex-start}
-.hud .tag{font-size:3cqh;padding:.6cqh 1.6cqw .6cqh 3.4cqw;font-family:Fredoka;font-weight:700;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.hud .tag{font-size:3cqh;padding:.6cqh 1.6cqw .6cqh 3.4cqw;font-family:Lexend;font-weight:700;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
 .hud .tag::before{left:auto;right:5%;transform:translate(50%,-50%)}
-.hud .tag small{font-family:Rubik;font-size:1.8cqh;color:var(--mut);font-weight:700;margin-right:.6cqw}
+.hud .tag small{font-family:Lexend;font-size:1.8cqh;color:var(--mut);font-weight:700;margin-right:.6cqw}
 .feed{position:absolute;bottom:13cqh;left:1.4cqw;display:flex;flex-direction:column-reverse;gap:.8cqh;z-index:4;pointer-events:none}
 .toast{padding:.6cqh 1.2cqw;font-weight:800;font-size:2.5cqh;animation:slideIn .35s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:.8cqw}
 .toast .pock{--s:3cqh}
 .toast.bad{background:#2a1f1c;color:#ffcc3d}
 .board{position:absolute;top:1.8cqh;right:1.4cqw;z-index:4;padding:1.2cqh 1.4cqw;min-width:25cqw}
-.board b{font-family:Fredoka;font-weight:700;font-size:2.8cqh;display:block;margin-bottom:.4cqh;color:var(--den)}
+.board b{font-family:Lexend;font-weight:700;font-size:2.8cqh;display:block;margin-bottom:.4cqh;color:var(--den)}
 .board div{display:flex;align-items:center;gap:.8cqw;font-size:2.4cqh;font-weight:800;padding:.2cqh 0}
-.board div .pock{--s:3cqh}.board div em{margin-left:auto;font-style:normal;font-family:Fredoka;font-weight:700;color:var(--den)}
+.board div .pock{--s:3cqh}.board div em{margin-left:auto;font-style:normal;font-family:Lexend;font-weight:700;color:var(--den)}
 .gidtag{position:absolute;top:1.8cqh;left:50%;transform:translateX(-50%);z-index:4;font-size:2.4cqh;padding:.5cqh 1.4cqw .5cqh 2.6cqw}
 /* projector end */
 .podium{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2.4cqw;padding:4cqh 4cqw 0}
@@ -588,7 +593,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .podium .pf{position:relative;z-index:1;width:100%;background:var(--denl);clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);display:flex;flex-direction:column;align-items:center;padding-top:4.6cqh;color:#fff}
 .podium .pf::before{content:"";position:absolute;left:7%;right:7%;top:2.4cqh;border-top:.4cqh dashed var(--st)}
 .podium .first .pf{background:#5a7bc6}
-.podium .pl1{font-family:Fredoka;font-weight:700;font-size:8.5cqh;line-height:1}
+.podium .pl1{font-family:Lexend;font-weight:700;font-size:8.5cqh;line-height:1}
 .podium .h{font-size:2.4cqh;font-weight:700;opacity:.9}
 .endbar{display:flex;gap:1.4cqw;justify-content:center;padding:2cqh;border-top:2px dashed #ffc83d80}
 .endbar button{font-size:2.6cqh;min-height:6cqh}
@@ -596,7 +601,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .report.on{display:flex}
 .report .rh{display:flex;align-items:center;padding:1.4cqh 2cqw 2.4cqh;gap:1cqw;position:relative}
 .report .rh::after{content:"";position:absolute;left:0;right:0;bottom:.8cqh;border-bottom:2px dashed var(--st)}
-.report .rh b{font-family:Fredoka;font-weight:700;font-size:4cqh;flex:1}
+.report .rh b{font-family:Lexend;font-weight:700;font-size:4cqh;flex:1}
 .report .rh button{min-height:5cqh;font-size:2.4cqh}
 .report .rb{flex:1;overflow:auto;padding:2cqh 2.4cqw;font-size:2.6cqh}
 .rnote{color:var(--mut);margin:0 0 1.4cqh}
@@ -607,11 +612,11 @@ dialog::backdrop{background:#1b1f3bb0}
 /* projector: patch party */
 .fhud{display:flex;align-items:center;gap:1cqw;padding:1.8cqh 1.6cqw 0}
 .fhud .sp{flex:1}
-.fhud .tag{font-size:2.6cqh;padding:.5cqh 1.4cqw .5cqh 2.6cqw;font-family:Fredoka;font-weight:700}
-.fhud .tag small{font-family:Rubik;font-size:1.8cqh;color:var(--mut);font-weight:700;margin-right:.6cqw}
+.fhud .tag{font-size:2.6cqh;padding:.5cqh 1.4cqw .5cqh 2.6cqw;font-family:Lexend;font-weight:700}
+.fhud .tag small{font-family:Lexend;font-size:1.8cqh;color:var(--mut);font-weight:700;margin-right:.6cqw}
 .quilts{flex:1;display:grid;gap:2cqw;padding:2cqh 2.4cqw 3cqh;align-items:stretch}
 .quilt{display:flex;flex-direction:column;gap:1cqh;min-height:0}
-.quilt .qh{display:flex;align-items:center;gap:1cqw;font-family:Fredoka;font-weight:700;font-size:3.2cqh}
+.quilt .qh{display:flex;align-items:center;gap:1cqw;font-family:Lexend;font-weight:700;font-size:3.2cqh}
 .quilt .qh .dot{width:2.6cqh;height:2.6cqh;border-radius:6px}
 .quilt .qh b{margin-left:auto;font-size:3.6cqh}
 .qgrid{flex:1;display:grid;gap:.6cqh;padding:1.2cqh;border-radius:12px;background:#ffffff14;border:2px dashed #ffffff40;align-content:center}
@@ -623,12 +628,12 @@ dialog::backdrop{background:#1b1f3bb0}
 /* projector: pickpocket */
 .pickboard{flex:1;position:relative;margin:2cqh 3cqw 3cqh}
 .prow{position:absolute;left:0;right:0;height:9cqh;display:flex;align-items:center;gap:1.4cqw;transition:top .5s cubic-bezier(.3,1.3,.6,1)}
-.prow .rk{width:4cqw;font-family:Fredoka;font-weight:700;font-size:3.6cqh;color:var(--st);text-align:right}
+.prow .rk{width:4cqw;font-family:Lexend;font-weight:700;font-size:3.6cqh;color:var(--st);text-align:right}
 .prow .pp{--u:8cqh}
 .prow .nm2{width:20cqw;font-weight:800;font-size:2.8cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .bar{flex:1;height:4.4cqh;border-radius:999px;background:#ffffff14;overflow:hidden;position:relative}
 .prow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--st);border-radius:999px;transition:width .5s cubic-bezier(.3,1.3,.6,1)}
-.prow .co{width:10cqw;font-family:Fredoka;font-weight:700;font-size:3.4cqh;text-align:right}
+.prow .co{width:10cqw;font-family:Lexend;font-weight:700;font-size:3.4cqh;text-align:right}
 .prow .sh{font-size:2.6cqh;width:3cqw}
 .prow.me .nm2{color:var(--st)}
 /* chromebook: steal */
@@ -636,7 +641,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .steals button{background:#ffffff14;box-shadow:none;border:2px dashed #ffffff55;flex-direction:column;padding:2cqh 1cqw;color:#fff;min-height:0}
 .steals button .pp{--u:18cqw}
 .steals button b{font-size:3.4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.steals button small{font-family:Fredoka;font-weight:700;font-size:4.4cqw;color:var(--st)}
+.steals button small{font-family:Lexend;font-weight:700;font-size:4.4cqw;color:var(--st)}
 .steals button.shut{opacity:.45}
 #nickIn{display:none;font-size:6cqw;font-weight:800;text-align:center;border:0;background:transparent;padding:0;position:relative;z-index:1}
 .namelabel.typing #nick{display:none}.namelabel.typing #nickIn{display:block}
@@ -648,7 +653,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .dvc h2{font-size:8cqw}
 .dvc .tip{font-size:3.6cqw;opacity:.85;max-width:72cqw;margin:0}
 .jrow{display:flex;gap:2cqw;align-items:stretch;width:min(100%,84cqw)}
-.jrow .tag{flex:1;font-size:6cqw;font-family:Fredoka;font-weight:700;color:var(--den);display:flex;align-items:center;justify-content:center;padding:1.6cqh 2cqw 1.6cqh 8cqw}
+.jrow .tag{flex:1;font-size:6cqw;font-family:Lexend;font-weight:700;color:var(--den);display:flex;align-items:center;justify-content:center;padding:1.6cqh 2cqw 1.6cqh 8cqw}
 .jrow .tag::before{left:4.5%;width:2.4cqw;height:2.4cqw}
 .jrow button{font-size:6cqw;width:16cqw;padding:0;min-height:0}
 .namelabel{padding:2.4cqh 4cqw;font-size:6cqw;font-weight:800;width:min(100%,80cqw)}
@@ -658,7 +663,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .pick{flex:1;display:flex;flex-direction:column;min-height:0}
 .pickTop{display:flex;align-items:center;gap:3cqw;padding:3cqh 4cqw;border-bottom:2px dashed #ffc83d80}
 .pickTop .pock{--s:18cqw}
-.pickTop b{font-family:Fredoka;font-weight:700;font-size:6cqw;display:block;line-height:1.1}
+.pickTop b{font-family:Lexend;font-weight:700;font-size:6cqw;display:block;line-height:1.1}
 .pickTop .tag{display:inline-block;margin-top:1.4cqh;font-size:3.4cqw}
 .pgrid{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3cqh 2cqw;padding:3cqh 4cqw;align-content:start;overflow:auto}
 .pgrid button{background:transparent;box-shadow:none;padding:0;min-height:0;border-radius:10px;display:flex;justify-content:center}
@@ -667,7 +672,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .dvtop{display:flex;align-items:center;gap:2cqw;padding:1.6cqh 3cqw 2.6cqh;position:relative}
 .dvtop::after{content:"";position:absolute;left:0;right:0;bottom:1cqh;border-bottom:2px dashed var(--st)}
 .dvtop .nm{flex:1;font-weight:800;font-size:3.8cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dvtop .tag{font-size:3.6cqw;font-family:Fredoka;font-weight:700;padding:.4cqh 2cqw .4cqh 5cqw}
+.dvtop .tag{font-size:3.6cqw;font-family:Lexend;font-weight:700;padding:.4cqh 2cqw .4cqh 5cqw}
 .dvtop .tag::before{left:5%}
 .meter{display:flex;align-items:center;gap:2cqw;margin:2cqh 4cqw 0;font-size:3.3cqw;font-weight:700;color:#8a3b1a}
 .meter .bar{flex:1;height:1.8cqh;border-radius:8px;background:#efe3cf;overflow:hidden}
@@ -680,10 +685,10 @@ dialog::backdrop{background:#1b1f3bb0}
 .meltban.on{display:flex}
 .dots{display:flex;gap:1.6cqw}.dots i{width:3.6cqw;height:3.6cqw;border-radius:50%;background:#ffffff33}.dots i.on{background:#ffcc3d}
 .qcard{position:relative;flex:1;margin:2.4cqh 4cqw;display:flex;align-items:center;justify-content:center;text-align:center;padding:2cqh 5cqw;font-size:clamp(16px,6cqw,40px);font-weight:800;line-height:1.2}
-.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(0);white-space:nowrap;font-family:Fredoka;font-weight:700;font-size:9cqw;padding:.6cqh 3cqw;border:.8cqw solid currentColor;border-radius:12px;opacity:0;transition:transform .25s cubic-bezier(.3,1.8,.6,1),opacity .2s;background:#fffdf8;box-shadow:0 0 0 3cqw #fffdf8cc;z-index:3}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg) scale(0);white-space:nowrap;font-family:Lexend;font-weight:700;font-size:9cqw;padding:.6cqh 3cqw;border:.8cqw solid currentColor;border-radius:12px;opacity:0;transition:transform .25s cubic-bezier(.3,1.8,.6,1),opacity .2s;background:#fffdf8;box-shadow:0 0 0 3cqw #fffdf8cc;z-index:3}
 .stamp.on{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}
 .stamp.ok{color:var(--grn)}.stamp.no{color:#e07a1f}
-.stamp small{display:block;font-size:.4em;font-family:Rubik;font-weight:700;color:var(--mut);margin-top:-.2em}
+.stamp small{display:block;font-size:.4em;font-family:Lexend;font-weight:700;color:var(--mut);margin-top:-.2em}
 .dans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);height:44%;gap:2.6cqw;padding:0 4cqw 3.4cqh;position:relative}
 .dans button{animation:tileIn .35s cubic-bezier(.2,.9,.3,1.2) backwards;color:#fff;font-size:clamp(14px,4.6cqw,30px);min-height:0;padding:1cqh 4cqw;line-height:1.2;transition:filter .15s,background .15s,transform .1s}
 .dans button:nth-child(2){animation-delay:.05s}.dans button:nth-child(3){animation-delay:.1s}.dans button:nth-child(4){animation-delay:.15s}
@@ -696,18 +701,18 @@ dialog::backdrop{background:#1b1f3bb0}
 .cont{text-align:center;font-size:3cqw;color:var(--mut);font-weight:700;height:0;overflow:visible;position:relative;top:-2cqh;opacity:0}
 .cont.on{opacity:1}
 .dvwait .pp{--u:30cqw;animation:bob 1.6s ease-in-out infinite}
-.dvwait .big{font-family:Fredoka;font-weight:700;font-size:13cqw;line-height:1;color:var(--st);text-shadow:0 1cqh 0 var(--dend)}
+.dvwait .big{font-family:Lexend;font-weight:700;font-size:13cqw;line-height:1;color:var(--st);text-shadow:0 1cqh 0 var(--dend)}
 .dvend .pp{--u:30cqw}
 .dvend .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw;width:100%}
 .dvend .stats .label{padding:1.6cqh 1cqw}
-.dvend .stats b{display:block;font-family:Fredoka;font-weight:700;font-size:7cqw;line-height:1;color:var(--den)}
+.dvend .stats b{display:block;font-family:Lexend;font-weight:700;font-size:7cqw;line-height:1;color:var(--den)}
 .dvend .stats small{font-size:3cqw;color:var(--mut);font-weight:700}
 </style>
 <div class="page" id="live">
   <div class="strip">
     <b>Pockit</b><span id="stripTxt">Practice round. Left: the projector. Right: your Chromebook. Classmates are bots.</span>
     <span class="sp"></span>
-    <button class="ghost" id="muteBtn">&#128266; Sound</button>
+    <button class="ghost" id="muteBtn"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound</button>
     <div class="tabs" id="tabs"><button class="ghost" data-t="proj">Projector</button><button class="ghost on" data-t="dev">Chromebook</button></div>
     <button class="ghost" id="quit">End game</button>
   </div>
@@ -738,7 +743,7 @@ dialog::backdrop{background:#1b1f3bb0}
           <div class="pausebox">Paused<small>Press Resume when the class is ready</small></div><div class="nextbar"><button class="ghost" id="pauseBtn">&#10074;&#10074; Pause</button><button class="ghost" id="skipBtn">Skip &rarr;</button></div>
         </div>
         <div class="sv denim" id="pjStand">
-          <div class="stand"><h2 id="standT">Top pockets</h2><div class="bars" id="bars"></div></div>
+          <div class="stand"><h2 id="standT">Leaderboard</h2><div class="bars" id="bars"></div></div>
           <div class="nextbar" style="padding-bottom:1.6cqh"><button class="sew" id="nextBtn">Next &rarr;</button></div>
         </div>
         <div class="sv" id="pjGame">
@@ -762,8 +767,8 @@ dialog::backdrop{background:#1b1f3bb0}
         </div>
         <div class="sv denim" id="pjEnd">
           <div class="podium" id="podium"></div>
-          <div class="endbar"><button class="ghost" id="seeRep">Class results</button><button class="sew" id="again">Play again</button><button class="ghost" id="toSets">My pockets</button></div>
-          <div class="report" id="report"><div class="rh denim"><b>Class results</b><button class="ghost" id="closeRep">Close</button></div><div class="rb"><div class="rtabs" id="rtabs"><button class="ghost on" data-rt="s">Students</button><button class="ghost" data-rt="q">Questions</button><span class="sp"></span><button class="ghost" id="copyBtn">Copy</button><button class="sew" id="csvBtn">Download CSV</button></div><p class="rnote" id="repNote">Saved after every answer, so results can't disappear at the end of the game.</p><div id="repStu"></div><div id="repRows" hidden></div></div></div>
+          <div class="endbar"><button class="ghost" id="seeRep">Class results</button><button class="sew" id="again">Play again</button><button class="ghost" id="toSets">My sets</button></div>
+          <div class="report" id="report"><div class="rh"><b>Class results</b><button class="ghost" id="closeRep">Close</button></div><div class="rb"><div class="rtabs" id="rtabs"><button class="ghost on" data-rt="s">Students</button><button class="ghost" data-rt="q">Questions</button><span class="sp"></span><button class="ghost" id="copyBtn">Copy</button><button class="sew" id="csvBtn">Download CSV</button></div><p class="rnote" id="repNote">Saved after every answer, so results can't disappear at the end of the game.</p><div id="repStu"></div><div id="repRows" hidden></div></div></div>
         </div>
       </div>
     </div>
@@ -771,7 +776,7 @@ dialog::backdrop{background:#1b1f3bb0}
       <div class="screen">
         <div class="sv denim" id="dvJoin"><div class="dvc"><span class="brand">Pockit</span><div class="jrow"><span class="tag" id="typedId">Game ID</span><button class="sew" id="joinGo" aria-label="Join game">&rarr;</button></div><p class="tip">The Game ID from the projector is already typed in. Tap the arrow.</p></div></div>
         <div class="sv denim" id="dvConn"><div class="dvc"><span class="brand">Pockit</span><h2 id="connT">Finding the game...</h2><p class="tip" id="connS"></p><button class="ghost" id="connBack" hidden>Back</button></div></div>
-        <div class="sv denim" id="dvName"><div class="dvc"><h2>Your name tag</h2><div class="label namelabel"><small>Hello, my name is</small><span id="nick">Name</span><input id="nickIn" maxlength="28" placeholder="Type your name" aria-label="Your name" autocomplete="off"></div><p class="tip" id="nameMsg"></p><div class="nbtns"><button class="ghost" id="newName">&#127922; Random</button><button class="sew" id="nameGo">That's me &rarr;</button></div></div></div>
+        <div class="sv denim" id="dvName"><div class="dvc"><h2>Your name tag</h2><div class="label namelabel"><small>Hello, my name is</small><span id="nick">Name</span><input id="nickIn" maxlength="28" placeholder="Type your name" aria-label="Your name" autocomplete="off"></div><p class="tip" id="nameMsg"></p><div class="nbtns"><button class="ghost" id="newName">Random</button><button class="sew" id="nameGo">That's me &rarr;</button></div></div></div>
         <div class="sv denim" id="dvPick"><div class="pick"><div class="pickTop"><div class="pock" id="prevPock"><i></i></div><div><b id="prevName">Name</b><span class="tag" id="pickSt">Waiting for host...</span></div></div><button class="sew hwgo" id="hwGo" hidden>&#9654; Start homework</button><div class="pgrid" id="pgrid"></div><p class="tip unl" id="unl"></p></div></div>
         <div class="sv denim dvwait" id="dvWait"><div class="dvc"><div class="pp" id="waitPP"><div class="pock"><i></i></div><div class="pf"></div></div><div class="big" id="waitBig">Get ready!</div><p class="tip" id="waitTip">Look up at the projector.</p></div></div>
         <div class="sv denim" id="dvSteal"><div class="dvc"><h2>Pick a pocket!</h2><p class="tip">Grab coins from someone, or sew your own pocket shut.</p><div class="steals" id="steals"></div><button class="ghost" id="sewBtn">&#129697; Sew my pocket shut</button></div></div>
@@ -826,10 +831,10 @@ dialog::backdrop{background:#1b1f3bb0}
 #pjCount{flex-direction:column}
 #pjCount .big321 div{width:30cqh;height:30cqh;font-size:16cqh;box-shadow:0 1cqh 0 var(--std)}
 .howto{width:min(84cqw,118cqh);margin:0 auto 5cqh;padding:2.4cqh 3cqw;animation:tileIn .45s backwards}
-.howto b{display:block;font-family:Fredoka;font-size:4.2cqh;margin-bottom:1cqh;color:var(--den)}
+.howto b{display:block;font-family:Lexend;font-size:4.2cqh;margin-bottom:1cqh;color:var(--den)}
 .howto ol{margin:0;padding-left:3.4cqh;font-size:3cqh;font-weight:700;line-height:1.5}
-.pausebox{position:absolute;inset:0;background:#1b1f3b;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:5;font-family:Fredoka;font-weight:700;color:#fff;font-size:11cqh;gap:2cqh}
-.pausebox small{font-family:Rubik;font-size:3cqh;opacity:.85}
+.pausebox{position:absolute;inset:0;background:#1b1f3b;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:5;font-family:Lexend;font-weight:700;color:#fff;font-size:11cqh;gap:2cqh}
+.pausebox small{font-family:Lexend;font-size:3cqh;opacity:.85}
 #pjQ.paused .pausebox{display:flex}
 #pjQ .nextbar{position:relative;z-index:6}
 .teamrev{position:absolute;inset:0;z-index:7;background:var(--den);display:none;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;padding:4cqh 3cqw}
@@ -837,7 +842,7 @@ dialog::backdrop{background:#1b1f3bb0}
 .teamrev h2{font-size:8cqh;color:var(--st);text-shadow:0 .8cqh 0 var(--dend)}
 .teamrev .tr{display:grid;gap:2cqw;width:100%}
 .teamrev .tcol{background:var(--cream);border-radius:2cqh;padding:2cqh 1.4cqw;color:var(--ink);text-align:center;animation:tileIn .45s backwards;border-top:1.4cqh solid var(--tc)}
-.teamrev .tcol b{display:block;font-family:Fredoka;font-size:3.8cqh;margin-bottom:1.4cqh}
+.teamrev .tcol b{display:block;font-family:Lexend;font-size:3.8cqh;margin-bottom:1.4cqh}
 .teamrev .tcol .ps{display:flex;flex-wrap:wrap;gap:.8cqh;justify-content:center}
 .teamrev .tcol .ps .pock{--s:5cqh;width:5cqh;height:5cqh}
 .teamrev .tcol small{display:block;margin-top:1cqh;font-weight:800;color:var(--mut);font-size:2.4cqh}
@@ -852,33 +857,33 @@ dialog::backdrop{background:#1b1f3bb0}
 .stab th{color:var(--mut);font-size:.75em;text-transform:uppercase;letter-spacing:.05em}
 .stab td.n,.stab th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pgrid .lk{flex-direction:column;align-items:center;gap:4px;cursor:not-allowed;opacity:.9}
-.pgrid .lk small{font-size:max(10px,2.6cqw);font-weight:800;color:#ffffffaa;font-family:Rubik}
+.pgrid .lk small{font-size:max(10px,2.6cqw);font-weight:800;color:#ffffffaa;font-family:Lexend}
 .unl{text-align:center;margin:0 4cqw 2cqh;font-size:max(12px,3.2cqw)}
 .newpock{margin-top:2cqh;display:flex;align-items:center;gap:2cqw;justify-content:center;font-weight:800;color:#fff;font-size:4cqw}
 .newpock .pock{--s:9cqw;width:9cqw;height:9cqw}
-.hwb{min-height:58px;font-family:Fredoka;font-weight:700;font-size:19px;flex-direction:column;gap:0;line-height:1.15;width:100%}
-.hwb small{font-family:Rubik;font-size:12px;font-weight:700;opacity:.8}
+.hwb{min-height:58px;font-family:Lexend;font-weight:700;font-size:19px;flex-direction:column;gap:0;line-height:1.15;width:100%}
+.hwb small{font-family:Lexend;font-size:12px;font-weight:700;opacity:.8}
 #hwDlg .db{display:flex;flex-direction:column;gap:12px}
-.hwcode{font-family:Fredoka;font-weight:700;font-size:54px;letter-spacing:.12em;color:var(--den);text-align:center;background:var(--cream);border:2px dashed var(--line);border-radius:16px;padding:8px}
+.hwcode{font-family:Lexend;font-weight:700;font-size:54px;letter-spacing:.12em;color:var(--den);text-align:center;background:var(--cream);border:2px dashed var(--line);border-radius:16px;padding:8px}
 .hwlink{display:flex;gap:8px}.hwlink input{flex:1;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:2px solid var(--line);min-width:0}
 .hwlist{display:flex;flex-direction:column;gap:12px}
 .hwrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px}
-.hwrow .t{flex:1;min-width:180px}.hwrow .t b{font-family:Fredoka;font-size:20px;display:block}.hwrow .t small{color:var(--mut);font-weight:700}
-.hwrow .cd{font-family:Fredoka;font-weight:700;font-size:22px;letter-spacing:.1em;color:var(--den)}
+.hwrow .t{flex:1;min-width:180px}.hwrow .t b{font-family:Lexend;font-size:20px;display:block}.hwrow .t small{color:var(--mut);font-weight:700}
+.hwrow .cd{font-family:Lexend;font-weight:700;font-size:22px;letter-spacing:.1em;color:var(--den)}
 .hwres{margin-top:10px;width:100%;font-size:15px}
 .glist{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .glist button{min-height:0;padding:6px 12px;font-size:13px}
 .glist button.on{background:var(--den);color:#fff}
 .resume{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;display:none;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 30px;width:min(440px,calc(100% - 24px));box-shadow:0 0 0 100vmax #1b1f3b99,0 12px 40px #0006}
 .resume.on{display:flex}
-.resume b{font-family:Fredoka;font-size:26px}
+.resume b{font-family:Lexend;font-size:26px}
 .resume button{min-height:52px;padding:10px 22px;font-size:18px;width:100%}
 .sitetoast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);opacity:0;z-index:95;padding:12px 18px;max-width:calc(100% - 24px);font-weight:700;transition:opacity .3s,transform .3s;pointer-events:none}
 .sitetoast.on{opacity:1;transform:translate(-50%,0)}
 #quit.arm{background:var(--red);color:#fff}
 
 .hwmode .bigtag,.hwmode .qrrow,.hwmode #botBtn,.hwmode #pauseBtn,.hwmode #skipBtn{display:none!important}
-.hwgo{margin:0 4cqw 1cqh;min-height:7cqh;font-family:Fredoka;font-weight:700;font-size:max(16px,5cqw)}
+.hwgo{margin:0 4cqw 1cqh;min-height:7cqh;font-family:Lexend;font-weight:700;font-size:max(16px,5cqw)}
 .hwgo[hidden]{display:none}
 .minit{position:absolute;right:2.2cqw;top:22cqh;bottom:4cqh;width:6.5cqw;border-radius:2cqw;background:linear-gradient(#2b1b3a,#4a2340);overflow:hidden;display:none;box-shadow:inset 0 0 0 .5cqw #00000033}
 #dvPlay.lavamode .minit{display:block}
@@ -915,6 +920,344 @@ dialog::backdrop{background:#1b1f3bb0}
 .hs{padding-bottom:110px}
 @media(max-width:900px){#live.hwmode #tabs{display:none}#live.hwmode #proj{display:none!important}#live.hwmode #dev{display:flex!important}}
 </style>
+<style id="theme13">
+/* ===== Pockit theme v13: calm, flat, classroom-grown-up ===== */
+:root{
+--den:#3446d8;--dend:#2534a8;--denl:#5b6cf0;--brand:#3446d8;--brand-d:#2534a8;--brand-l:#eef0ff;
+--st:#ffc229;--std:#d99e08;--cream:#f4f6fb;--paper:#ffffff;--ink:#22263a;--mut:#6b7090;--line:#e3e6ef;
+--red:#ef4d56;--redd:#c4343d;--blue:#3b82f6;--blued:#2563c9;--yel:#f6b519;--yeld:#c98f06;--grn:#16b27c;--grnd:#0f8a5f;--tom:#ff5a36;
+--twill:none;--r-lg:16px;--r-md:12px;--r-sm:8px;--sh1:0 1px 2px #1b234a12,0 2px 8px #1b234a0d;--sh2:0 2px 4px #1b234a14,0 10px 30px #1b234a1a}
+body{font:16px/1.5 Lexend,system-ui,sans-serif;font-weight:400;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.lg{font-family:Lexend,system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.12}
+.brand{font-family:Fredoka,Lexend,sans-serif;font-weight:700;color:var(--brand);text-shadow:none;font-size:30px;letter-spacing:.005em}
+/* buttons */
+button{font-family:Lexend,sans-serif;font-weight:600;border-radius:var(--r-md);min-height:44px;padding:9px 18px;background:var(--st);color:#2b2100;box-shadow:0 3px 0 var(--std);letter-spacing:0}
+button:not(:disabled):hover{transform:none;filter:brightness(1.03)}
+button:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--std)}
+button.sew::after,.label::after,.patch::after{display:none!important}
+button.ghost{background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line);color:var(--ink)}
+button.ghost:not(:disabled):active{box-shadow:0 0 0 var(--line)}
+button.den{background:var(--brand);color:#fff;box-shadow:0 3px 0 var(--brand-d)}
+button.clear{border:1.5px solid #ffffff55;color:#fff}
+button svg,.ico{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.modecard:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #3446d866;outline-offset:2px}
+input,textarea,select{font-family:Lexend,sans-serif;font-weight:500;border:1.5px solid var(--line);border-radius:var(--r-md);background:#fff}
+input:focus,textarea:focus{border-color:var(--brand)}
+.denim{background:var(--brand);background-image:none;color:#fff}
+.label{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh1);border:1px solid var(--line)}
+.patch{border-radius:var(--r-md)}
+.tag{clip-path:none;border-radius:999px;padding:.45em 1em;font-weight:600}
+.tag::before{display:none}
+.topbar{padding:14px clamp(16px,3vw,36px);background:#fff;border-bottom:1px solid var(--line);color:var(--ink)}
+.topbar::after{display:none}
+.mutd{color:var(--mut)}
+.page.on{animation:pgIn .22s ease-out}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+dialog{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh2)}
+dialog::backdrop{background:#161a33a6;backdrop-filter:blur(2px)}
+.dh{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:14px 18px}
+.dh::after{display:none}
+.dh b{font-family:Lexend;font-weight:700;font-size:20px}
+.dh .x{color:var(--mut);opacity:1;background:transparent;box-shadow:none;border:0}
+
+/* ===== home ===== */
+#home{background:#fff}
+.hero{background:#fff;color:var(--ink);padding:0 clamp(16px,4vw,56px) 64px}
+.hero .topbar{border-bottom:0;padding:22px 0 0}
+.navlink{color:var(--ink);font-weight:600;cursor:pointer;margin-right:14px;text-decoration:none}
+.navlink:hover{color:var(--brand)}
+.hero h1{color:var(--ink);text-shadow:none;font-size:clamp(46px,6vw,74px);letter-spacing:-.03em;line-height:1.02}
+.hero p.sub{font-size:19px;color:var(--mut);opacity:1;max-width:34ch}
+.joinbox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px;gap:6px;box-shadow:var(--sh1);max-width:440px}
+.joinbox:focus-within{border-color:var(--brand)}
+.joinbox .tag{background:transparent;padding:0 0 0 14px;border-radius:0}
+.joinbox .tag input{font-family:Lexend;font-weight:700;font-size:24px;color:var(--ink);letter-spacing:.08em;border:0;padding:10px 4px}
+.joinbox .tag input::placeholder{color:#a3a8c3;letter-spacing:.02em;font-weight:600}
+.joinbox button{font-family:Lexend;font-weight:700;font-size:19px;min-height:56px;border-radius:12px;padding:0 26px}
+.joinmsg{color:var(--redd);font-weight:600}
+.teach{color:var(--mut);font-weight:500;opacity:1}
+.teach a{color:var(--brand);font-weight:700}
+.bigpocket svg{filter:none}
+.peek .pock{animation-duration:3.2s}
+.sect h2{color:var(--ink);font-size:34px}
+.sect>p{color:var(--mut);font-size:17px}
+#home .sect{padding-top:48px}
+#home .sect:nth-of-type(2){background:var(--cream);max-width:none;padding-left:max(clamp(16px,4vw,56px),calc((100% - 1180px)/2 + 56px));padding-right:max(clamp(16px,4vw,56px),calc((100% - 1180px)/2 + 56px))}
+.hstep{padding:24px;gap:8px}
+.hstep .num{width:40px;height:40px;font-family:Lexend;font-size:18px;background:var(--brand-l);color:var(--brand);box-shadow:none}
+.hstep b{font-size:18px;font-weight:700}
+.foot{background:#fff;color:var(--mut);border-top:1px solid var(--line);opacity:1}
+/* mode cards */
+.modecard{border-radius:var(--r-lg);border:2px solid var(--line);box-shadow:var(--sh1);background:#fff}
+.modecard:hover{transform:none;border-color:#c9cff0}
+.modecard.on{border-color:var(--brand);box-shadow:0 0 0 3px #3446d826}
+.scene{height:150px}
+.mcbody{padding:14px 16px 16px;gap:6px}
+.mcbody b{font-family:Lexend;font-weight:700;font-size:21px;letter-spacing:-.01em}
+.mcbody .cls,.mcbody .lvt,.mcbody .ppt,.mcbody .pkt{color:var(--ink)}
+.mcbody p{font-size:14px;line-height:1.45}
+.chips span{background:var(--cream);border:0;border-radius:6px;font-weight:600;font-size:12px;color:var(--mut)}
+
+/* ===== login ===== */
+.lgL{background:#fff}
+.lgL .brand{text-shadow:none}
+.lgform h1{font-size:32px}
+.lgform .go{font-family:Lexend;font-weight:700;font-size:18px;min-height:52px}
+.gbtn{border:1.5px solid var(--line);box-shadow:0 2px 0 var(--line);font-weight:600;font-size:16px;min-height:52px}
+.or::before,.or::after{border-top:1px solid var(--line)}
+.roles button{background:#fff;border:1.5px solid var(--line);box-shadow:none;border-radius:var(--r-lg)}
+.roles button.on{background:var(--brand-l);border-color:var(--brand);box-shadow:0 0 0 3px #3446d81f}
+.lgR{background:var(--brand);color:#fff}
+.lgR h2{text-shadow:none;font-size:30px}
+.lgsub{margin:-12px 0 0;opacity:.8;font-size:16px}
+
+/* ===== dashboard: sidebar ===== */
+#dash{flex-direction:row;min-height:100vh;background:var(--cream)}
+.side{width:232px;flex:none;background:var(--brand);color:#fff;display:flex;flex-direction:column;gap:6px;padding:20px 14px;position:sticky;top:0;height:100vh}
+.side .brand{color:#fff;font-size:32px;padding:0 10px 10px}
+.side .create{width:100%;justify-content:flex-start;font-size:16px;font-weight:700;min-height:48px;margin-bottom:10px}
+.side .tabs2{flex-direction:column;margin:0;gap:2px}
+.side .tabs2 a{color:#fff;opacity:.82;font-weight:600;padding:10px 12px;border-radius:10px;gap:12px;font-size:15px}
+.side .tabs2 a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side .tabs2 a:hover{opacity:1;background:#ffffff14}
+.side .tabs2 a.on{opacity:1;background:#fff;color:var(--brand)}
+.side .sp{flex:1}
+.side .me-chip{background:#ffffff1a;padding:6px 12px 6px 6px;border-radius:12px;font-weight:600}
+.dmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.hello{max-width:1180px;padding:36px clamp(16px,3vw,40px) 4px;display:block}
+.hello h1{font-size:34px;color:var(--ink)}
+.hello p{margin-top:6px;color:var(--mut)}
+.rack{max-width:1180px;padding:20px clamp(16px,3vw,40px) 60px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+#lastBox{max-width:1180px;margin:0;padding:16px clamp(16px,3vw,40px) 60px}
+@media(max-width:760px){#dash{flex-direction:column}.side{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.side .brand{padding:0 8px 0 4px;font-size:26px}.side .create{width:auto;margin:0;min-height:40px}.side .tabs2{flex-direction:row;flex-wrap:wrap;width:100%;order:5}.side .tabs2 a{padding:8px 10px;font-size:14px}.side .sp{display:none}}
+.setcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh1);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.setcard:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.setcard .cov{position:relative;aspect-ratio:16/10;background:var(--brand-l);overflow:hidden}
+.setcard .cov img{width:100%;height:100%;object-fit:cover;display:block}
+.covart{position:absolute;inset:0;background:var(--cc);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.covart::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;background:#ffffff1c;left:-60%;top:-70%}
+.covart::after{content:"";position:absolute;width:62%;height:34%;bottom:-2%;background:#00000024;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.covart .pock{margin-bottom:12%;opacity:.95;--c:#fff !important;filter:drop-shadow(0 4px 8px #0002)}
+.setcard .qn{position:absolute;right:10px;bottom:10px;background:#161a33cc;color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.setcard .pubbadge{top:10px;right:auto;left:10px;box-shadow:none;border-radius:999px}
+.setcard .sb{padding:12px 14px 4px;display:flex;flex-direction:column;gap:2px}
+.setcard .sb b{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setcard .sb small{color:var(--mut);font-size:13px}
+.setcard .sa{display:flex;gap:8px;padding:10px 14px 14px;margin-top:auto}
+.setcard .sa .host{flex:1}
+.setcard .sa .ic{width:44px;padding:0}
+.setcard .sa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.pkadd{border:2px dashed #c5cbe6;border-radius:var(--r-lg);background:#fff;color:var(--brand);min-height:0;gap:6px;font-family:Lexend;font-size:16px;box-shadow:none;padding:24px}
+.pkadd svg{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--brand-l);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.pkadd b{font-weight:700;font-size:17px;color:var(--ink)}
+.pkadd small{color:var(--mut);font-weight:500;font-size:13px}
+.pkadd:hover{border-color:var(--brand)}
+.pubbadge{background:var(--grn)}
+.hwrow .cd{color:var(--brand);font-family:Lexend}
+.hwrow .t b{font-family:Lexend;font-size:18px}
+.glist button.on{background:var(--brand)}
+
+/* ===== editor ===== */
+#edit .topbar{position:sticky;top:0;z-index:10}
+.ecol .label{padding:16px}
+.ecol .imp{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.setcard.ecov{box-shadow:none;border:0}
+.setcard.ecov:hover{transform:none;box-shadow:none}
+.setcard.ecov .cov{border-radius:var(--r-md)}
+.elist h2{color:var(--ink);font-size:24px}
+.qc{padding:14px 18px}
+.qc:hover{box-shadow:var(--sh1),0 0 0 2px var(--brand)}
+.qc .qh{text-transform:none;letter-spacing:0;font-weight:600}
+.qc .qt{font-weight:700;font-size:17px}
+.addq{border:2px dashed #c5cbe6;border-radius:var(--r-lg);color:var(--brand);font-family:Lexend;font-weight:700;font-size:16px;background:#fff;gap:8px}
+.addq svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#mq{font-weight:700;font-size:22px}
+.ma{border-radius:var(--r-md)}
+.ma input{font-weight:700}
+.seg{border:1.5px solid var(--line);border-radius:10px}
+.seg button{background:#fff;font-weight:600}
+.seg button.on{background:var(--brand)}
+.qbadges span{border:0;background:var(--cream)}
+.toggle input:checked + .sw{background:var(--brand)}
+
+/* ===== host settings ===== */
+#hostset{background:var(--cream);color:var(--ink);padding:28px clamp(14px,3vw,36px) 60px}
+.hs{width:min(1180px,100%);gap:20px}
+.hs .htop{gap:16px}
+.hst{display:flex;flex-direction:column;min-width:0}
+.hst small{color:var(--mut);font-weight:500;font-size:13px}
+.hst b{font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media(max-width:920px){.hsgrid{grid-template-columns:minmax(0,1fr)}}
+.hs h2{font-size:22px;text-shadow:none;color:var(--ink);margin-bottom:14px}
+.hs .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.hs .modes{grid-template-columns:minmax(0,1fr)}}
+.hs .opts{position:sticky;top:20px;padding:20px;gap:14px}
+.hsSel b{font-size:24px;font-weight:700;display:block}
+.hsSel p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.hs h3{font-family:Lexend;font-weight:600;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:0;margin-bottom:-4px}
+.lens{gap:8px}
+.lens button{clip-path:none;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:none;font-family:Lexend;font-weight:700;font-size:17px;padding:8px 14px;flex:1}
+.lens button.on{background:var(--brand-l);border-color:var(--brand);color:var(--brand)}
+.lens button small{font-family:Lexend;font-weight:500}
+.opt{border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
+.opt input{accent-color:var(--brand)}
+.hs .gobtns,.gobtns{position:static;transform:none;width:auto;background:none;padding:0;box-shadow:none;border-radius:0;grid-template-columns:minmax(0,1fr);gap:10px}
+.hs{padding-bottom:0}
+.gobtns button{font-family:Lexend;font-weight:700;font-size:18px;min-height:60px}
+.gobtns button small{font-family:Lexend;font-weight:500}
+#liveBtn{order:-1}
+.hwb{font-family:Lexend;font-size:16px;min-height:54px}
+.hwb small{font-family:Lexend;font-weight:500}
+
+/* ===== live shell ===== */
+#live{background:var(--cream)}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;margin-bottom:12px;color:var(--mut)}
+.strip b{font-family:Fredoka;color:var(--brand)}
+.strip button{min-height:34px;font-size:13px;gap:6px}
+.strip button svg{width:16px;height:16px}
+.plabel{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px}
+.screen{border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh1)}
+#dev .screen{border:8px solid #1d2135;border-radius:20px}
+#live.player{background:#2534a8}
+.tabs button.on{background:var(--brand);box-shadow:0 2px 0 var(--brand-d)}
+
+/* projector backgrounds: flat brand with soft floating shapes */
+.sv.denim{background:radial-gradient(120% 90% at 50% 0%,#4255e6 0%,#3446d8 45%,#2a39b8 100%)}
+.sv.denim::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:
+ radial-gradient(circle at 12% 18%,#fff 0 3.2cqh,transparent 3.3cqh),radial-gradient(circle at 86% 26%,#fff 0 5cqh,transparent 5.1cqh),
+ radial-gradient(circle at 72% 82%,#fff 0 4cqh,transparent 4.1cqh),radial-gradient(circle at 24% 76%,#fff 0 2.4cqh,transparent 2.5cqh),
+ radial-gradient(circle at 50% 50%,#fff 0 1.6cqh,transparent 1.7cqh)}
+.sv.denim{isolation:isolate}.sv.denim::before{z-index:-1}
+.lobL{border-right:1px solid #ffffff26}
+.lobL .brand{color:#fff;font-size:6cqh}
+.lobL .mode{font-family:Lexend;font-weight:600;opacity:.85}
+.bigtag{clip-path:none;border-radius:2cqh;padding:2.4cqh 2.4cqw}
+.bigtag small{color:var(--mut);font-weight:600;white-space:nowrap}
+.bigtag b{font-family:Lexend;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.qrl{border-radius:1.2cqh}
+.lobL .cnt{font-family:Lexend;font-weight:800;color:#fff}
+.lobL button{font-family:Lexend;font-weight:700}
+.lobL .bots{background:#ffffff1f;color:#fff;border:0;box-shadow:none}
+.wall .pp .nm{font-family:Lexend;font-weight:600;background:#ffffff1f;border-radius:999px;padding:.2cqh .9cqw;max-width:12cqw}
+.pp .pf{background:#ffffff26;box-shadow:none}
+.pp .pf::before{display:none}
+.big321 div{background:#fff;color:var(--brand);font-family:Lexend;font-weight:800;box-shadow:0 1.2cqh 3cqh #0003}
+.big321 div::after{display:none}
+.howto{border-radius:2cqh}
+.howto b{font-family:Lexend;color:var(--ink)}
+/* classic projector */
+.cq{background:var(--cream)}
+#pjQ.sv.denim{background:var(--cream);color:var(--ink)}
+#pjQ.sv.denim::before{display:none}
+.cqtop .tag{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.cqq{background:#fff;border-radius:2cqh;box-shadow:var(--sh1);font-weight:700;color:var(--ink)}
+.timer{background:var(--brand);color:#fff;font-family:Lexend;font-weight:800;box-shadow:none}
+.timer::after{display:none}
+.answered{font-family:Lexend;font-weight:800;color:var(--ink)}
+.answered small{font-family:Lexend;color:var(--mut)}
+.cqa div{border-radius:1.6cqh;font-weight:700}
+.cqa div .n{font-family:Lexend}
+.nextbar button{font-family:Lexend}
+.stand h2{color:#fff;text-shadow:none;font-weight:800}
+.bars .pf{background:#ffffff26;clip-path:none;border-radius:1.4cqh 1.4cqh 0 0}
+.bars .pf::before{display:none}
+.bars .pf b{font-family:Lexend;font-weight:800}
+.bars .pf small{color:#fff;opacity:.85}
+.bars .nm{font-weight:600}
+/* lava + patch + pick HUDs */
+.hud .tag,.fhud .tag,.gidtag{clip-path:none;border-radius:1.2cqh;font-family:Lexend;font-weight:700;background:#fff;color:var(--ink)}
+.hud .tag small,.fhud .tag small{font-family:Lexend;font-weight:500}
+.board{border-radius:1.6cqh}
+.board b{font-family:Lexend;color:var(--ink)}
+.board div em{font-family:Lexend;color:var(--brand)}
+.pillar .tag2{font-family:Lexend;font-weight:600;border-radius:.8cqh}
+.surgeban{font-family:Lexend;font-weight:800}
+.qgrid{border:1px solid #ffffff33;border-radius:1.6cqh;background:#ffffff10}
+.qgrid i{border-radius:.6cqh}
+.qgrid i.f::after{display:none}
+.quilt .qh{font-family:Lexend;font-weight:700}
+.prow .rk,.prow .co{font-family:Lexend;font-weight:800}
+.prow .nm2{font-weight:600}
+.toast{border-radius:1.2cqh;font-weight:600}
+/* end */
+.podium .nm{font-weight:700;border-radius:999px}
+.podium .pf{clip-path:none;border-radius:2cqh 2cqh 0 0;background:#ffffff2e}
+.podium .first .pf{background:#ffffff45}
+.podium .pf::before{display:none}
+.podium .pl1{font-family:Lexend;font-weight:800}
+.endbar{border-top:1px solid #ffffff26}
+.endbar button{font-family:Lexend}
+.report{background:var(--cream)}
+.report .rh{background:#fff;border-bottom:1px solid var(--line)}
+.report .rh::after{display:none}
+.report .rh b{font-family:Lexend}
+.qr2{border-bottom:1px solid var(--line)}
+.teamrev h2{text-shadow:none;color:#fff;font-weight:800}
+.teamrev .tcol b{font-family:Lexend}
+
+/* ===== student device ===== */
+.dvc .brand{color:#fff}
+.dvc h2{font-weight:800}
+.jrow .tag{font-family:Lexend;font-weight:800;color:var(--ink);border-radius:2cqw;padding:1.6cqh 2cqw;letter-spacing:.06em}
+.jrow button{border-radius:2cqw}
+.namelabel{border-radius:3cqw}
+.namelabel small{text-transform:none;letter-spacing:0;font-weight:600}
+.pickTop{border-bottom:1px solid #ffffff26}
+.pickTop b{font-family:Lexend;font-weight:800}
+.pickTop .tag{font-weight:600}
+.pgrid button.on .pock{outline:3px solid #fff}
+.dvtop{background:#fff;border-bottom:1px solid var(--line);padding:1.6cqh 3cqw}
+.dvtop::after{display:none}
+.dvtop .nm{font-weight:700}
+.dvtop .tag{font-family:Lexend;font-weight:700;background:var(--cream)}
+#dvPlay{background:var(--cream)!important}
+.qcard{background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);font-weight:700;border-radius:3cqw}
+.dans button,.dans button:nth-child(n){transform:none;border-radius:2.4cqw;font-weight:700}
+.dans button:not(:disabled):active{transform:translateY(.4cqh)}
+.dans.fb button{background:#dfe3ee;box-shadow:0 .6cqh 0 #c5cad8;color:#6b7090}
+.dans.fb button.right{color:#fff}
+.stamp{font-family:Lexend;font-weight:800;border-width:.6cqw;transform:translate(-50%,-50%) rotate(-4deg) scale(0);background:#fff;box-shadow:0 1cqh 3cqh #0002}
+.stamp.on{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
+.qcard .stamp{transform:translateX(-50%) rotate(-4deg) scale(0)}
+.qcard .stamp.on{transform:translateX(-50%) rotate(-4deg) scale(1)}
+.stamp small{font-family:Lexend}
+.ctime,.meter .bar{background:#e3e6ef}
+.ctime i{background:var(--brand)}
+.dvwait .big{font-family:Lexend;font-weight:800;color:#fff;text-shadow:none}
+.dvend .stats .label{border-radius:2.4cqw;border:0}
+.dvend .stats b{font-family:Lexend;font-weight:800;color:var(--ink)}
+.dvend h2{font-weight:800}
+.steals button{border:1px solid #ffffff40;border-radius:2.4cqw}
+.steals button small{font-family:Lexend;font-weight:800}
+.devflash{font-family:Lexend}
+.devflash b{font-weight:800;text-shadow:none}
+.devtoast{font-family:Lexend;font-weight:700}
+.resume b{font-family:Lexend}
+.hwcode{font-family:Lexend;font-weight:800;color:var(--brand);border:1px solid var(--line);background:var(--cream)}
+.sitetoast{font-family:Lexend}
+.mcbody .ppt{color:var(--ink)}
+.rart{filter:none}
+
+.modecard{justify-content:flex-start}
+.sect{max-width:1292px;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+#home .sect:nth-of-type(2){max-width:1292px;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
+.hero .in{max-width:1180px}
+.covart::after{display:none}
+.covart{align-items:center}
+.covart .pock{margin:0;--s:64px!important;width:64px;height:64px}
+.bigpocket svg path:first-child{fill:var(--brand)}
+.lgR .bigpocket svg path:first-child{fill:#5b6cf0}
+.bigtag{align-self:flex-start;max-width:100%}
+.bigtag small{white-space:normal;font-size:2.3cqh;line-height:1.3}
+.bigtag b{font-size:8.6cqh}
+.lens button{flex-direction:row;align-items:baseline;gap:4px}
+.lobL .cnt small{font-weight:500}
+.brand,.strip b,.lobL .brand,.dvc .brand,.side .brand{font-family:Fredoka,Lexend,sans-serif}
+
+@media(max-width:640px){.hero .topbar .navlink{display:none}.hero .topbar{flex-wrap:nowrap}.hero .topbar button{min-height:38px;padding:6px 12px;font-size:14px}.art{height:300px}.bigpocket{height:240px}.peek .pock{--s:54px}.peek .pock:nth-child(2){--s:62px}}
+</style>
+
 <script>
 /* qrcode-generator 1.4.4 (c) 2009 Kazuhiko Arase, MIT license */
 var qrcode = function() {
@@ -2608,24 +2951,24 @@ const MODE_MUSIC={classic:"game",lava:"lava",patch:"patch",pick:"pick"};
 const AUD={el:null,on:store.get("pockit-music",true),cur:""};
 function music(name){
   const src=MUSIC[name];if(!src){stopMusic();return}
-$("muteBtn").innerHTML=AUD.on?"&#128266; Sound":"&#128263; Sound";
+$("muteBtn").innerHTML=AUD.on?'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound':'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>Muted';
   if(AUD.cur===name&&AUD.el)return;stopMusic();AUD.cur=name;
   const a=new Audio(src);a.loop=name!=="win";a.volume=.28;AUD.el=a;if(AUD.on)a.play().catch(()=>{});
 }
 const SFX={},SND={on:store.get("pockit-sound",true),last:{}};
 function sfx(name,v=1){if(!SND.on)return;const now=performance.now();if(now-(SND.last[name]||0)<120)return;SND.last[name]=now;try{let a=SFX[name];if(!a){a=SFX[name]=new Audio("sfx/"+name+".mp3");a.preload="auto"}const c=a.cloneNode();c.volume=Math.max(0,Math.min(1,.55*v));c.play().catch(()=>{})}catch(_){}}
 function stopMusic(){const a=AUD.el;if(a){const t0=performance.now(),v0=a.volume;const f=()=>{const k=Math.min(1,(performance.now()-t0)/400);a.volume=v0*(1-k);if(k<1)requestAnimationFrame(f);else a.pause()};requestAnimationFrame(f);AUD.el=null}AUD.cur=""}
-$("muteBtn").onclick=()=>{AUD.on=!AUD.on;SND.on=AUD.on;store.set("pockit-sound",SND.on);store.set("pockit-music",AUD.on);$("muteBtn").innerHTML=AUD.on?"&#128266; Sound":"&#128263; Sound";if(AUD.el){AUD.on?AUD.el.play().catch(()=>{}):AUD.el.pause()}};
+$("muteBtn").onclick=()=>{AUD.on=!AUD.on;SND.on=AUD.on;store.set("pockit-sound",SND.on);store.set("pockit-music",AUD.on);$("muteBtn").innerHTML=AUD.on?'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Sound':'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>Muted';if(AUD.el){AUD.on?AUD.el.play().catch(()=>{}):AUD.el.pause()}};
 
 /* ---------- mode catalog ---------- */
 const MODES={
- classic:{name:"Classic",cls:"cls",free:false,blurb:"Everyone gets the same question. Answer right and fast for big points.",chips:["⚡ Speed","🏆 Points","⏱ 5–10 min"],
+ classic:{name:"Classic",cls:"cls",free:false,blurb:"Everyone gets the same question. Answer right and fast for big points.",chips:["Speed","Points","5–10 min"],tag:"Same question for everyone",
    scene:`<div class="scene classic"><span class="pts">+870</span><div class="clock">9</div><div class="tiles"><i></i><i></i><i></i><i></i></div></div>`},
- lava:{name:"Lava Rise",cls:"lvt",free:true,blurb:"Answer right to climb. The lava keeps rising. Melt, and 2 right in a row brings you back.",chips:["🔥 Survival","🔁 Comebacks","⏱ 3–8 min"],
+ lava:{name:"Lava Rise",cls:"lvt",free:true,blurb:"Answer right to climb. The lava keeps rising. Melt, and 2 right in a row brings you back.",chips:["Survival","Comebacks","3–8 min"],tag:"Climb above the lava",
    scene:`<div class="scene lavasc"><div class="ld" style="bottom:72%"></div><div class="ld" style="bottom:50%"></div><div class="ld" style="bottom:28%"></div><div class="pock side2" style="--c:#ff6b9a"><i></i></div><div class="pock side3" style="--c:#4cc9f0"><i></i></div><div class="pock hopper" style="--c:#ffb703"><i></i></div><div class="lv"></div></div>`},
- patch:{name:"Patch Party",cls:"ppt",free:true,blurb:"Teams race to sew a giant quilt. Every right answer stitches a patch. Fill it first to win.",chips:["🤝 Teams","🧵 Teamwork","⏱ 3–8 min"],
+ patch:{name:"Patch Party",cls:"ppt",free:true,blurb:"Teams race to sew a giant quilt. Every right answer stitches a patch. Fill it first to win.",chips:["Teams","Teamwork","3–8 min"],tag:"Teams race to fill a quilt",
    scene:`<div class="scene patchsc"><div class="mq">${Array.from({length:24},(_,i)=>`<i style="animation-delay:${(i*.12).toFixed(2)}s;--qc:${["#ff6b9a","#00c2a8","#ff8a3d","#9b7bf0"][i%4]}"></i>`).join("")}</div></div>`},
- pick:{name:"Pickpocket",cls:"pkt",free:true,blurb:"Right answers fill your pocket with coins. Every 3 in a row, pick someone's pocket, or sew yours shut.",chips:["🪙 Coins","🤫 Sneaky","⏱ 3–8 min"],
+ pick:{name:"Pickpocket",cls:"pkt",free:true,blurb:"Right answers fill your pocket with coins. Every 3 in a row, pick someone's pocket, or sew yours shut.",chips:["Coins","Stealing","3–8 min"],tag:"Collect and steal coins",
    scene:`<div class="scene picksc"><div class="pk1">${pp("#ffb703",null)}</div><div class="pk2">${pp("#ff6b9a",null)}</div><span class="coin c1">¢</span><span class="coin c2">¢</span><span class="coin c3">¢</span></div>`}
 };
 const modeCard=(k,sel)=>{const m=MODES[k];return `<button class="modecard${sel?" on":""}" data-mode="${k}" aria-pressed="${!!sel}">${m.scene}<div class="mcbody"><b class="${m.cls}">${m.name}</b><p>${m.blurb}</p><div class="chips">${m.chips.map(c=>`<span>${c}</span>`).join("")}</div></div></button>`};
@@ -2653,13 +2996,16 @@ const COMMUNITY=[
 ];
 let sets=store.get("pockit-sets",null);if(!Array.isArray(sets))sets=DEFAULT;
 let cloudT=0;
-const saveSets=()=>{if(!store.set("pockit-sets",sets)&&!(FB.on&&ME&&ME.uid))siteToast("Your browser is out of space, so this pocket may not be saved. Sign in with Google to keep everything, or use fewer pictures.");if(FB.on&&ME&&ME.uid&&FB.auth.currentUser&&!FB.auth.currentUser.isAnonymous){clearTimeout(cloudT);cloudT=setTimeout(()=>FB.db.ref("users/"+ME.uid+"/sets").set(JSON.parse(JSON.stringify(sets))).catch(()=>{}),800)}};
+const saveSets=()=>{if(!store.set("pockit-sets",sets)&&!(FB.on&&ME&&ME.uid))siteToast("Your browser is out of space, so this set may not be saved. Sign in with Google to keep everything, or use fewer pictures.");if(FB.on&&ME&&ME.uid&&FB.auth.currentUser&&!FB.auth.currentUser.isAnonymous){clearTimeout(cloudT);cloudT=setTimeout(()=>FB.db.ref("users/"+ME.uid+"/sets").set(JSON.parse(JSON.stringify(sets))).catch(()=>{}),800)}};
 async function loadCloud(u){try{const sn=await FB.db.ref("users/"+u.uid).once("value");const v=sn.val()||{};
   if(Array.isArray(v.sets)&&v.sets.length){sets=v.sets.filter(Boolean).map(x=>({...x,qs:(x.qs||[]).filter(Boolean)}))}else{FB.db.ref("users/"+u.uid+"/sets").set(JSON.parse(JSON.stringify(sets))).catch(()=>{})}
   store.set("pockit-sets",sets);return v.profile||{}}catch(_){return {}}}
 let clipN=0;
 const POCKET_D="M8 8H212V148L110 194L8 148Z";
 function pocketSVG(cover){const id="cp"+(++clipN);return `<svg viewBox="0 0 220 200" aria-hidden="true"><defs><clipPath id="${id}"><path d="${POCKET_D}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#1b1f3b" stop-opacity="0"/><stop offset="1" stop-color="#1b1f3b" stop-opacity=".55"/></linearGradient></defs><path d="${POCKET_D}" fill="#2f4b8f"/>${cover?`<image href="${esc(cover)}" x="8" y="8" width="204" height="186" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><path d="${POCKET_D}" fill="url(#${id}g)"/>`:""}<path d="M21 21H199V139L110 179L21 139Z" fill="none" stroke="#ffc83d" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/><circle cx="21" cy="21" r="5" fill="#c9a24b"/><circle cx="199" cy="21" r="5" fill="#c9a24b"/></svg>`}
+const COVC=["#3446d8","#0ea5a0","#e8573f","#8a5cf6","#f59e0b","#ec4899"];
+const coverHTML=(s,i=0)=>{const c=COVC[([...(s.title||"x")].reduce((a,ch)=>a*31+ch.charCodeAt(0),7)>>>0)%COVC.length];return s.cover?`<img src="${esc(s.cover)}" alt="" loading="lazy">`:`<div class="covart" style="--cc:${c}"><div class="pock" style="--c:#ffffff;--s:56px"><i></i></div></div>`};
+const setCard=(s,acts,by)=>{const n=s.qs.length;return `<div class="setcard"><div class="cov">${coverHTML(s)}<span class="qn">${n} question${n===1?"":"s"}</span>${s.pub?`<span class="pubbadge">Public</span>`:""}</div><div class="sb"><b title="${esc(s.title||"New set")}">${esc(s.title||"New set")}</b>${by?`<small>by ${esc(by)}</small>`:""}</div><div class="sa">${acts}</div></div>`};
 const pocketHTML=s=>{const n=s.qs.length,t=s.title||"New pocket";return pocketSVG(s.cover)+(s.cover?`<div class="pkin img"><div class="label"><b>${esc(t)}</b><small>${n} question${n===1?"":"s"}</small></div></div>`:`<div class="pkin"><div class="qpatch" aria-hidden="true">?</div><b>${esc(t)}</b><small>${n} question${n===1?"":"s"}</small></div>`)+(s.pub?`<span class="pubbadge">Public</span>`:"")};
 
 /* ---------- role art (teacher / student Pocks) ---------- */
@@ -2669,7 +3015,7 @@ document.querySelectorAll("[data-art]").forEach(el=>el.innerHTML=roleArt(el.data
 /* ---------- account (pretend until Firebase) ---------- */
 let ME=store.get("pockit-user",null);
 function renderAuth(){
-  $("homeAuth").innerHTML=ME?`<button class="sew" id="toMine">My pockets &rarr;</button>`:`<button class="clear" id="hLogin">Log in</button> <button class="sew" id="hSignup">Sign up</button>`;
+  $("homeAuth").innerHTML=ME?`<button class="sew" id="toMine">My sets</button>`:`<button class="ghost" id="hLogin">Log in</button> <button class="sew" id="hSignup">Sign up</button>`;
   $("meChip").innerHTML=ME?`<span class="rart">${roleArt(ME.role)}</span><span>${esc(ME.name)}</span>`:"";
 }
 renderAuth();
@@ -2683,7 +3029,7 @@ $("homeSignup").onclick=()=>ME?goDash():openLogin(true);
 let logoutArm=0;
 $("meChip").onclick=()=>{if(Date.now()-logoutArm<2500){ME=null;store.set("pockit-user",null);if(FB.on)FB.auth.signOut().catch(()=>{});renderAuth();page("home");return}logoutArm=Date.now();$("meChip").querySelector("span:last-child").textContent="Log out?";setTimeout(renderAuth,2500)};
 let signup=false,role="teacher";
-function openLogin(isSignup){signup=isSignup;$("lgTitle").textContent=signup?"Make your account":"Log in";$("lgSwap").textContent=signup?"Log in":"Sign up";$("roles").hidden=!signup;$("lgGo").textContent=signup?"Let's make it":"Jump in";$("gTxt").textContent=signup?"Sign up with Google":"Continue with Google";$("lgPass").autocomplete=signup?"new-password":"current-password";$("forgot").hidden=signup;page("login");chkLogin()}
+function openLogin(isSignup){signup=isSignup;$("lgTitle").textContent=signup?"Make your account":"Log in";$("lgSwap").textContent=signup?"Log in":"Sign up";$("roles").hidden=!signup;$("lgGo").textContent=signup?"Create account":"Log in";$("gTxt").textContent=signup?"Sign up with Google":"Continue with Google";$("lgPass").autocomplete=signup?"new-password":"current-password";$("forgot").hidden=signup;page("login");chkLogin()}
 $("lgSwap").onclick=()=>openLogin(!signup);
 $("roles").addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(!b)return;role=b.dataset.role;[...$("roles").children].forEach(x=>x.classList.toggle("on",x===b))});
 const chkLogin=()=>{$("lgGo").disabled=!($("lgUser").value.trim()&&$("lgPass").value.length>=4)};
@@ -2719,12 +3065,12 @@ function renderDash(){
   $("cards").hidden=tab==="last"||tab==="hw";$("lastBox").hidden=!(tab==="last"||tab==="hw");
   const ICE=`<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`,ICT=`<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
   if(tab==="sets"){
-    $("dashT").textContent="Your pockets";$("dashSub").textContent="Every question set lives in its own pocket.";
-    $("cards").innerHTML=sets.map((s,i)=>`<div class="pk" style="animation:tileIn .4s ${i*.05}s backwards"><div class="pkbody">${pocketHTML(s)}</div><div class="pkact"><button class="ghost ic" data-edit="${i}" aria-label="Edit ${esc(s.title)}" title="Edit">${ICE}</button><button class="ghost ic" data-del="${i}" aria-label="Delete ${esc(s.title)}" title="Delete">${ICT}</button><button class="host sew" data-host="m${i}">&#9654; Host</button></div></div>`).join("")+`<button class="pkadd" id="newSet"><span>+</span>New pocket</button>`;
+    $("dashT").textContent="My sets";$("dashSub").textContent=sets.length?"Pick a set to host, or make a new one.":"";
+    $("cards").innerHTML=`<button class="pkadd" id="newSet"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><b>Create a set</b><small>Type questions or paste from Quizlet</small></button>`+sets.map((s,i)=>setCard(s,`<button class="host sew" data-host="m${i}">Host</button><button class="ghost ic" data-edit="${i}" aria-label="Edit ${esc(s.title)}" title="Edit">${ICE}</button><button class="ghost ic" data-del="${i}" aria-label="Delete ${esc(s.title)}" title="Delete">${ICT}</button>`)).join("");
   }else if(tab==="disc"){
-    $("dashT").textContent="Discover";$("dashSub").textContent="Public pockets made by other teachers. Host any of them.";
+    $("dashT").textContent="Discover";$("dashSub").textContent="Sets made public by other teachers. Host or copy any of them.";
     const pub=[...COMMUNITY.map((s,i)=>({s,key:"c"+i,by:s.by})),...sets.map((s,i)=>({s,key:"m"+i,by:"You"})).filter(x=>x.s.pub)];
-    $("cards").innerHTML=pub.map((x,i)=>`<div class="pk" style="animation:tileIn .4s ${i*.05}s backwards"><div class="pkbody">${pocketHTML(x.s)}</div><div class="by">by ${esc(x.by)}</div><div class="pkact"><button class="host sew" data-host="${x.key}">&#9654; Host</button>${x.key[0]==="c"?`<button class="ghost" data-copy="${x.key}" title="Copy to my pockets">Copy</button>`:""}</div></div>`).join("");
+    $("cards").innerHTML=pub.map((x,i)=>setCard(x.s,`<button class="host sew" data-host="${x.key}">Host</button>${x.key[0]==="c"?`<button class="ghost" data-copy="${x.key}" title="Copy to my sets">Copy</button>`:""}`,x.by)).join("");
   }else if(tab==="hw"){
     $("dashT").textContent="Homework";$("dashSub").textContent="Codes you've assigned and every student's best score.";
     if(!hwOK()){$("lastBox").innerHTML=`<div class="label" style="padding:18px"><p style="margin:0;color:var(--mut)">${FB.on?"Sign in with Google to assign homework and see scores here.":"Homework works on the Pockit website (tepexyt.github.io/pockit), where you sign in with Google."}</p></div>`;return}
@@ -2742,7 +3088,7 @@ function drawReports(i){const box=$("lastBox");if(tab!=="last")return;if(!REPS.l
    `<div class="label" style="padding:18px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><b style="font-family:Fredoka;font-size:22px;flex:1">${esc(g.title)}</b><button class="ghost" data-cp="${i}">Copy</button><button class="sew" data-csv="${i}">Download CSV</button></div><p style="color:var(--mut);margin:0 0 12px">${esc((MODES[g.mode]||{}).name||"")} &middot; ${esc(g.when||"")} &middot; ${g.players||0} players</p><h3 style="margin:8px 0">Students</h3>${stuTable(g.srows||[],g.mode)}<h3 style="margin:18px 0 6px">Questions, hardest first</h3>${repRows((g.rows||[]).slice(),true)||'<p style="color:var(--mut)">No answers.</p>'}</div>`}
 async function drawHwList(){const u=FB.auth.currentUser.uid;let list={};try{list=(await FB.db.ref("users/"+u+"/hw").once("value")).val()||{}}catch(_){}
   const codes=Object.keys(list).sort((a,b)=>(list[b].created||0)-(list[a].created||0));if(tab!=="hw")return;
-  if(!codes.length){$("lastBox").innerHTML=`<div class="label" style="padding:18px"><p style="margin:0;color:var(--mut)">No homework yet. Pick a pocket, press Host, then "Assign as homework".</p></div>`;return}
+  if(!codes.length){$("lastBox").innerHTML=`<div class="label" style="padding:18px"><p style="margin:0;color:var(--mut)">No homework yet. Pick a set, press Host, then "Assign as homework".</p></div>`;return}
   $("lastBox").innerHTML=`<div class="hwlist">${codes.map(c=>`<div class="label hwrow" data-hw="${c}"><div class="t"><b>${esc(list[c].title||"Homework")}</b><small>${esc((MODES[list[c].mode]||{}).name||"")} &middot; ${list[c].created?new Date(list[c].created).toLocaleDateString():""}</small></div><span class="cd">${c}</span><button class="ghost" data-hwlink="${c}">Copy link</button><button class="sew" data-hwres="${c}">See scores</button><div class="hwres" id="hwr-${c}" hidden></div></div>`).join("")}</div>`}
 $("lastBox").addEventListener("click",async e=>{
   const rp=e.target.closest("[data-rp]");if(rp)return drawReports(+rp.dataset.rp);
@@ -2771,10 +3117,10 @@ $("createBtn").onclick=()=>newSet();
 
 /* ---------- editor ---------- */
 let E={si:0,qi:-1},draft=null;
-function autosave(){const s0=sets[E.si];if(s0){s0.title=$("title").value.trim()||s0.title||"My pocket";saveSets()}}
+function autosave(){const s0=sets[E.si];if(s0){s0.title=$("title").value.trim()||s0.title||"My set";saveSets()}}
 function newSet(){sets.push({id:"s"+Date.now(),title:"",qs:[]});openEditor(sets.length-1);openQ(-1)}
 function openEditor(i){E={si:i,qi:-1};const s=sets[i];$("title").value=s.title;$("pubT").checked=!!s.pub;page("edit");drawEditor()}
-function drawCover(){const s=sets[E.si];$("eCover").innerHTML=pocketHTML({...s,title:$("title").value||s.title});$("coverDel").hidden=!s.cover}
+function drawCover(){const s=sets[E.si];$("eCover").innerHTML=coverHTML({...s,title:$("title").value||s.title});$("coverDel").hidden=!s.cover}
 function drawEditor(){
   const s=sets[E.si];drawCover();
   $("qCount").textContent=s.qs.length+(s.qs.length===1?" question":" questions");
@@ -2802,7 +3148,7 @@ function openQ(i){
 }
 function drawModal(){const A=draft.tf?["True","False"]:draft.a;$("mans").innerHTML=A.map((a,i)=>`<div class="ma patch" style="background:${ACOL[i]}"><button class="ck${draft.r===i?" on":""}" data-r="${i}" aria-label="Mark answer ${i+1} as correct">${draft.r===i?"✓":""}</button><input data-a="${i}" maxlength="80" value="${esc(a)}" placeholder="Answer ${i+1}${i>1?" (optional)":""}" aria-label="Answer ${i+1}"${draft.tf?" readonly":""}></div>`).join("");drawMeta()}
 function drawMeta(){[...$("mType").children].forEach(b=>b.classList.toggle("on",(b.dataset.t==="tf")===draft.tf));$("mTime").value=String(draft.t||0);
-  const w=$("mImg");w.hidden=!draft.img;if(draft.img)w.querySelector("img").src=draft.img;$("mImgBtn").innerHTML=draft.img?"&#128444; Change image":"&#128444; Add image";
+  const w=$("mImg");w.hidden=!draft.img;if(draft.img)w.querySelector("img").src=draft.img;$("mImgBtn").innerHTML=draft.img?'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l5-5 4 4 2.5-2.5 3.5 3.5"/></svg>Change image':'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l5-5 4 4 2.5-2.5 3.5 3.5"/></svg>Add image';
   if(!$("mhint").classList.contains("bad"))$("mhint").textContent=draft.tf?"Tap the circle on the right answer: True or False.":"Tap the circle on the right answer. Answers 3 and 4 are optional."}
 $("mType").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const tf=b.dataset.t==="tf";if(tf===draft.tf)return;if(tf){draft.mcR=draft.r;draft.r=draft.r>1?0:draft.r}else if(draft.mcR!=null)draft.r=draft.mcR;draft.tf=tf;$("mhint").className="mhint";drawModal()});
 $("mTime").onchange=()=>{draft.t=+$("mTime").value||0};
@@ -2830,7 +3176,7 @@ $("mSave").onclick=()=>{
   $("qm").close();drawEditor();autosave();
 };
 $("addQ").onclick=$("addQ2").onclick=()=>openQ(-1);
-const finishEdit=()=>{const s=sets[E.si];s.title=$("title").value.trim()||"My pocket";if(!s.qs.length)sets.splice(E.si,1);saveSets();goDash()};
+const finishEdit=()=>{const s=sets[E.si];s.title=$("title").value.trim()||"My set";if(!s.qs.length)sets.splice(E.si,1);saveSets();goDash()};
 $("saveSet").onclick=finishEdit;$("back1").onclick=finishEdit;
 $("impBtn").onclick=()=>{$("impText").value="";$("imp").showModal()};
 $("impNo").onclick=()=>$("imp").close();
@@ -2847,9 +3193,9 @@ $("impGo").onclick=()=>{
 const NET={room:null};
 let HS={key:"m0",mode:"classic",len:300,qtime:20};
 function hostSettings(key){const s=getSet(key);if(!s||!s.qs.length)return;HS.key=key;$("hsTitle").textContent=s.title;drawHS();page("hostset")}
-function drawHS(){
+function drawHS(){$("hsModeName").textContent=MODES[HS.mode].name;$("hsModeBlurb").textContent=MODES[HS.mode].blurb;
   $("hsModes").innerHTML=Object.keys(MODES).map(k=>modeCard(k,HS.mode===k)).join("");
-  if(HS.mode==="classic"){$("lenH").textContent="Seconds per question (questions with their own time keep it)";$("lens").innerHTML=[10,20,30].map(v=>`<button data-v="${v}" class="${HS.qtime===v?"on":""}">${v} <small>sec</small></button>`).join("")}
+  if(HS.mode==="classic"){$("lenH").textContent="Seconds per question";$("lens").innerHTML=[10,20,30].map(v=>`<button data-v="${v}" class="${HS.qtime===v?"on":""}">${v} <small>sec</small></button>`).join("")}
   else{$("lenH").textContent="How long?";$("lens").innerHTML=[180,300,480].map(v=>`<button data-v="${v}" class="${HS.len===v?"on":""}">${v/60} <small>min</small></button>`).join("")}
   {const n=(getSet(HS.key)||{qs:[]}).qs.length;$("qInfo").textContent=HS.mode==="classic"?`${Math.min(30,n)} question${n===1?"":"s"}, in a shuffled order. Answers get shuffled too.`:`${n} questions, shuffled. Kids answer at their own pace.`}
   $("liveBtn").disabled=!liveOK();
@@ -2996,7 +3342,7 @@ function reveal(){
   saveLast();broadcast(true)}
 function stand(){
   H.phase="stand";H.pt=0;const r=ranked().slice(0,5);const max=Math.max(1,...r.map(p=>p.score));
-  $("standT").textContent=H.qi+1>=H.qs.length?"Final scores!":"Top pockets";
+  $("standT").textContent=H.qi+1>=H.qs.length?"Final scores":"Leaderboard";
   $("nextBtn").textContent=H.qi+1>=H.qs.length?"See the podium \u2192":"Next \u2192";
   const order=[r[3],r[1],r[0],r[2],r[4]].filter(Boolean);
   $("bars").innerHTML=order.map(p=>`<div class="${isMine(p.pid)?"me":""}"><span class="nm">${esc(isMine(p.pid)?"You":p.name)}</span>${pock(p.c)}<div class="pf" style="height:6cqh" data-h="${14+p.score/max*30}"><b data-v="${p.score-(p.last?p.last.pts:0)}">${p.score-(p.last?p.last.pts:0)}</b>${p.last&&p.last.pts?`<small>+${p.last.pts}</small>`:""}</div></div>`).join("");
