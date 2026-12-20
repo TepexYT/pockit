@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pockit: Lava Rise prototype</title>
+<title>Pockit - quiz games your class begs for</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='14' width='48' height='42' rx='10' fill='%233a4f9c'/%3E%3Crect x='14' y='4' width='36' height='30' rx='8' fill='%23ffb703'/%3E%3Ccircle cx='26' cy='18' r='5' fill='%23fff'/%3E%3Ccircle cx='40' cy='18' r='5' fill='%23fff'/%3E%3Ccircle cx='27' cy='19' r='2.5' fill='%231b1f3b'/%3E%3Ccircle cx='41' cy='19' r='2.5' fill='%231b1f3b'/%3E%3Cpath d='M12 34h40' stroke='%23ffb703' stroke-width='3' stroke-dasharray='5 4'/%3E%3C/svg%3E">
+<meta property="og:title" content="Pockit - quiz games your class begs for">
+<meta property="og:description" content="Free classroom quiz games: Classic, Lava Rise, Patch Party and Pickpocket. Students join with a Game ID on any device.">
 <meta name="claude:search" content="Pockit, a classroom quiz game prototype with its own denim-and-stitching look. Home page with a Game ID join box, a simple log in page with Continue with Google, teacher pockets (question sets shown as jeans back pockets that can carry a custom cover image), a Discover page of public pockets, a question editor, a game mode picker with Classic and Lava Rise, and live games that run either as a practice round with bots (projector and Chromebook side by side) or as a real game across devices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -207,7 +210,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
       <div class="hstep label"><span class="num">3</span><b>Kids hop in</b><span>They type the ID on any Chromebook.</span></div>
     </div>
   </section>
-  <div class="foot denim">Pockit prototype &middot; made for classrooms</div>
+  <div class="foot denim">Pockit &middot; made for classrooms &middot; free for teachers</div>
 </div>
 
 <!-- ================= LOGIN ================= -->
@@ -894,6 +897,23 @@ dialog::backdrop{background:#1b1f3bb0}
 .devflash small{text-align:center;padding:0 6cqw}
 #dq,.dans button,.cqq span,.cqa div{overflow-wrap:anywhere}
 @media (max-width:420px){.dans button{font-size:clamp(12px,4.2cqw,26px);padding:.6cqh 2.6cqw}}
+
+.cont{height:auto;top:0;margin:.4cqh 0 0;position:relative}
+.qcard{position:relative}
+.qcard .stamp{top:auto;bottom:-4.2cqh;font-size:6.4cqw;z-index:4}
+.qcard{margin-bottom:4.4cqh}
+.devtoast{top:auto;bottom:47%;max-width:86%;text-align:center;white-space:normal}
+.trm{display:flex;flex-direction:column;align-items:center;gap:.3cqh}
+.trm em{font-style:normal;font-weight:800;font-size:1.7cqh;color:var(--ink);max-width:9cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bigtag small{white-space:nowrap;font-size:2.4cqh}
+.qrl .qr{width:16cqh;height:16cqh}
+.chips .pp .nm,.pp .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home .modes,.modes{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media(min-width:1000px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.hs .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.hs .modes{grid-template-columns:minmax(0,1fr)}}
+.hs{padding-bottom:110px}
+@media(max-width:900px){#live.hwmode #tabs{display:none}#live.hwmode #proj{display:none!important}#live.hwmode #dev{display:flex!important}}
 </style>
 <script>
 /* qrcode-generator 1.4.4 (c) 2009 Kazuhiko Arase, MIT license */
@@ -2866,7 +2886,7 @@ const FREE=()=>MODES[H.mode].free;
 const shufA=q=>{if(q.tf)return {a:["True","False"],r:q.r===1?1:0};const o=shuffle(q.a.map((a,k)=>({a,k})).filter(x=>x.a&&String(x.a).trim()));return {a:o.map(x=>x.a),r:o.findIndex(x=>x.k===q.r)}};
 function startHost({remote,again,hw}){
   const set=hw?{title:hw.meta.title||"Homework",qs:hw.qs}:getSet(HS.key);if(!set||!set.qs.length)return;
-  const keep=again&&H&&H.remote&&remote?H.players.map(p=>({pid:p.pid,name:p.name,c:p.c,bot:p.bot})):null,oldGid=keep?H.gid:null;
+  const keep=again&&H&&H.remote&&remote?H.players.filter(p=>p.bot||!H.online||H.online.has(p.pid)).map(p=>({pid:p.pid,name:p.name,c:p.c,bot:p.bot})):null,oldGid=keep?H.gid:null;
   endAll();
   const gid=oldGid||String(Math.floor(rnd(100000,999999)));
   const qs=(HS.mode==="classic"?shuffle(set.qs).slice(0,Math.min(30,set.qs.length)):set.qs).map(q=>{const z=shufA(q);return {q:q.q,a:z.a,r:z.r,img:safeImg(q.img),t:+q.t||0,tf:!!q.tf,asked:0,ok:0,cnt:[0,0,0,0]}});
@@ -2892,7 +2912,7 @@ async function hostWire(g,keep,resume){
   const gid=H.gid;
   if(FB.on){const uid=FB.auth.currentUser.uid;
     if(resume)await g.base.update({hostOn:true});
-    else{try{await g.base.set({host:uid,meta:{mode:H.mode,title:H.title.slice(0,80),created:FB.TS},hostOn:true})}
+    else{try{await g.base.update({host:uid,meta:{mode:H.mode,title:H.title.slice(0,80),created:FB.TS},hostOn:true,state:null,inbox:null,qs:null})}
       catch(err){if((H.idTries=(H.idTries||0)+1)>4)throw err;const ng=String(Math.floor(rnd(100000,999999)));H.gid=ng;$("gid").textContent=ng;["cqId","gid2","gid4","gid5"].forEach(id=>$(id).textContent="ID "+ng);$("qr").innerHTML=realQR(ng);const g2=await joinGroup(ng);return hostWire(g2,keep,false)}
       const qs={};H.qs.forEach((q,i)=>qs[i]={q:q.q,a:q.a,r:q.r,n:H.qs.length,img:q.img||""});await g.base.child("qs").set(qs);
       try{const old=store.get("pockit-myGame",null);if(old&&old!==gid)FB.db.ref("games/"+old+"/hostOn").once("value").then(sn=>{if(sn.val()!==true)FB.db.ref("games/"+old).remove().catch(()=>{})}).catch(()=>{});store.set("pockit-myGame",gid)}catch(_){}}
@@ -2920,7 +2940,7 @@ function engJoin({pid,name,c,bot}){
   {const base=name;let k=2;while(H.players.some(x=>x.pid!==pid&&x.name.toLowerCase()===name.toLowerCase()))name=(base.slice(0,13)+" "+(k++));}
   if(p){if(p.name!==name||p.c!==c){p.name=name;p.c=c;const el=document.querySelector(`#chips [data-pid="${CSS.escape(pid)}"]`);if(el){el.querySelector(".pock").style.setProperty("--c",c);el.querySelector(".nm").textContent=isMine(pid)?"You":name}}return}
   if(H.players.length>=60)return;
-  p={pid,name,c,bot:!!bot,ans:0,acc:rnd(.5,.9),avg:rnd(5,11),h:0,score:0,coins:0,correct:0,total:0,melted:false,streak:0,run:0,best:0,respawns:0,lastN:0,next:rnd(2,5),last:null,i:H.players.length,team:-1,ok3:0,picks:0,shield:0};
+  p={pid,name,c,bot:!!bot,ans:0,acc:rnd(.55,.9),avg:rnd(3.5,8),h:0,score:0,coins:0,correct:0,total:0,melted:false,streak:0,run:0,best:0,respawns:0,lastN:0,next:rnd(2,5),last:null,i:H.players.length,team:-1,ok3:0,picks:0,shield:0};
   if(H.phase!=="lobby"&&H.mode==="lava")p.h=Math.max(0,Math.ceil(H.lavaT??H.lava)+3);
   H.players.push(p);
   const w=$("chips");const em=w.querySelector(".empty");if(em)em.remove();
@@ -3011,7 +3031,7 @@ function doPick(p,target){
   const amt=Math.min(t.coins,Math.max(75,Math.min(500,Math.round(t.coins*.2))));t.coins-=amt;p.coins+=amt;
   toast("kfeed",p,`${nm} picked ${isMine(t.pid)?"your":t.name+"'s"} pocket! +${amt}`);pev(p,"You took "+amt+" coins from "+t.name+"! 🪙","good");pev(t,p.name+" picked your pocket! -"+amt,"bad");
 }
-const PER_KID=()=>Math.max(8,Math.round(H.len/7));
+const PER_KID=()=>Math.max(8,Math.round(H.len/5));
 function assignTeam(p){const counts=H.teams.map(T=>H.players.filter(x=>x.team===H.teams.indexOf(T)).length);p.team=counts.indexOf(Math.min(...counts))}
 function setupMode(){
   if(H.mode==="patch"){
@@ -3048,7 +3068,7 @@ function engTick(){
       H.players.forEach(p=>{if(!p.melted&&p.h<H.lava-.05){p.melted=true;p.streak=0;toast("feed",p,(isMine(p.pid)?"You":p.name)+" melted!",true)}});
     }
     H.players.forEach(p=>{
-      if(p.bot&&H.t>=p.next){const secs=Math.max(1.5,rnd(p.avg*.6,p.avg*1.4));freeAnswer(p,Math.random()<p.acc,secs,pick(H.qs));p.next=H.t+secs}
+      if(p.bot&&H.t>=p.next){let av=p.avg;if(!H.remote){const me=H.players.find(x=>!x.bot);if(me&&me.total>2){const myAvg=H.t/Math.max(1,me.total);av=Math.min(av,Math.max(2.2,myAvg*rnd(.85,1.25)))}}const secs=Math.max(1.5,rnd(av*.6,av*1.4));freeAnswer(p,Math.random()<p.acc,secs,pick(H.qs));p.next=H.t+secs}
       if(p.bot&&p.picks>0&&H.t>=(p.pickAt||0)){const others=H.players.filter(x=>x!==p&&(x.shieldUntil||0)<=H.t&&x.coins>0);doPick(p,Math.random()<.2||!others.length?"shield":pick(others).pid)}
     });
     if(!H.over&&H.t>=H.len)finish();
@@ -3062,7 +3082,7 @@ function drawMode(){
     const k=H.teams.length;$("quilts").style.gridTemplateColumns=`repeat(${k},minmax(0,1fr))`;
     $("quilts").innerHTML=H.teams.map((T,i)=>{const A=(95/k*1.6)/70,cols=Math.max(3,Math.ceil(Math.sqrt(T.g*A)));return `<div class="quilt" id="qt${i}"><div class="qh"><span class="dot" style="background:${T.c}"></span>${esc(k>=3?T.n.replace("Team ",""):T.n)}<b id="qn${i}">0/${T.g}</b></div><div class="qgrid" id="qg${i}" style="grid-template-columns:repeat(${cols},1fr)">${"<i></i>".repeat(T.g)}</div></div>`}).join("");
     $("pfeed").innerHTML="";sv("proj","pjPatch");
-    if(!H.revealed){H.revealed=true;const tr=$("teamRev");tr.innerHTML=`<h2>Your teams!</h2><div class="tr" style="grid-template-columns:repeat(${k},minmax(0,1fr))">${H.teams.map((T,i)=>{const mem=H.players.filter(p=>p.team===i);return `<div class="tcol" style="--tc:${T.c};animation-delay:${(i*.12).toFixed(2)}s"><b>${esc(T.n)}</b><div class="ps">${mem.slice(0,18).map(p=>pock(p.c)).join("")}</div><small>${mem.length} player${mem.length===1?"":"s"}${mem.length>18?" (+"+(mem.length-18)+")":""}</small></div>`}).join("")}</div>`;tr.classList.remove("on");void tr.offsetWidth;tr.classList.add("on")}
+    if(!H.revealed){H.revealed=true;const tr=$("teamRev");tr.innerHTML=`<h2>Your teams!</h2><div class="tr" style="grid-template-columns:repeat(${k},minmax(0,1fr))">${H.teams.map((T,i)=>{const mem=H.players.filter(p=>p.team===i);return `<div class="tcol" style="--tc:${T.c};animation-delay:${(i*.12).toFixed(2)}s"><b>${esc(T.n)}</b><div class="ps">${mem.slice(0,12).map(p=>`<span class="trm">${pock(p.c)}<em>${esc(String(p.name).slice(0,10))}</em></span>`).join("")}</div><small>${mem.length} player${mem.length===1?"":"s"}${mem.length>12?" (+"+(mem.length-12)+" more)":""}</small></div>`}).join("")}</div>`;tr.classList.remove("on");void tr.offsetWidth;tr.classList.add("on");H.t=-3.4}
   }else if(H.mode==="pick"){$("pickboard").innerHTML="";$("kfeed").innerHTML="";sv("proj","pjPick")}
   renderMode();
 }
@@ -3070,7 +3090,7 @@ function renderMode(){
   const left=Math.max(0,H.len-H.t),ts=Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0");
   if(H.mode==="lava")renderTower(ts);
   else if(H.mode==="patch"){$("ptime").textContent=ts;const best=Math.max(...H.teams.map(T=>T.f/T.g));
-    H.teams.forEach((T,i)=>{const g=$("qg"+i);if(!g)return;const cells=g.children;for(let j=0;j<T.cells.length&&j<cells.length;j++){if(!cells[j].classList.contains("f")){cells[j].classList.add("f");cells[j].style.background=T.c;cells[j].style.boxShadow="inset 0 0 0 4px "+T.cells[j]}}$("qn"+i).textContent=T.f+"/"+T.g;$("qt"+i).classList.toggle("win",T.f/T.g===best&&best>0)})}
+    H.teams.forEach((T,i)=>{const g=$("qg"+i);if(!g)return;const cells=g.children;for(let j=0;j<T.cells.length&&j<cells.length;j++){if(!cells[j].classList.contains("f")){cells[j].classList.add("f");cells[j].style.background=T.c;cells[j].style.boxShadow="inset 0 0 0 .35cqh "+T.cells[j]+"99"}}$("qn"+i).textContent=T.f+"/"+T.g;$("qt"+i).classList.toggle("win",T.f/T.g===best&&best>0)})}
   else if(H.mode==="pick"){$("ktime").textContent=ts;const r=ranked().slice(0,8),max=Math.max(100,...r.map(p=>p.coins)),pb=$("pickboard");
     const keep=new Set(r.map(p=>p.pid));[...pb.children].forEach(el=>{if(!keep.has(el.dataset.pid))el.remove()});
     r.forEach((p,i)=>{let el=pb.querySelector(`[data-pid="${CSS.escape(p.pid)}"]`);
@@ -3117,12 +3137,12 @@ $("rtabs").addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if
 $("csvBtn").onclick=e=>{if(H&&H.report)downloadCSV(H.report,e.currentTarget)};
 $("copyBtn").onclick=e=>{if(H&&H.report)copyCSV(H.report,e.currentTarget)};
 /* ---- host resume after a refresh (real site only) ---- */
-function hostSave(){if(!H||!H.remote||H.over||H.hw)return;try{store.set("pockit-host",{at:Date.now(),H:JSON.parse(JSON.stringify(H,(k,v)=>k==="botT"||k==="view"||k==="report"?undefined:v))})}catch(_){}}
+function hostSave(){if(!H||!H.remote||H.over||H.hw)return;try{store.set("pockit-host",{at:Date.now(),HS:{key:HS.key,mode:HS.mode,len:HS.len,qtime:HS.qtime},H:JSON.parse(JSON.stringify(H,(k,v)=>k==="botT"||k==="view"||k==="report"?undefined:v))})}catch(_){}}
 function hostClear(){try{localStorage.removeItem("pockit-host")}catch(_){}}
 function resumeOffer(){const o=store.get("pockit-host",null);if(!o||!o.H||Date.now()-o.at>20*60*1000||o.H.phase==="end"){hostClear();return}
   $("resumeT").textContent="Your live game "+o.H.gid+" is still running";$("resumeBar").classList.add("on")}
 $("resumeNo").onclick=()=>{const o=store.get("pockit-host",null);hostClear();$("resumeBar").classList.remove("on");if(o&&o.H&&FB.on)fbUser().then(()=>FB.db.ref("games/"+o.H.gid+"/hostOn").set("end")).catch(()=>{})};
-$("resumeGo").onclick=()=>{const o=store.get("pockit-host",null);$("resumeBar").classList.remove("on");if(o&&o.H)resumeHost(o.H)};
+$("resumeGo").onclick=()=>{const o=store.get("pockit-host",null);$("resumeBar").classList.remove("on");if(o&&o.H){if(o.HS)Object.assign(HS,o.HS);resumeHost(o.H)}};
 async function resumeHost(h){
   endAll();H=Object.assign(h,{lastTick:performance.now(),sendAt:0,remote:true,over:false,paused:false,savedAt:0});
   $("live").className="page on host";page("live");
@@ -3218,6 +3238,7 @@ function snap(){
   if(H.mode==="lava"){s.lv=Math.round(Math.max(-3,H.lavaT??H.lava)*10)/10;s.ns=Math.max(0,Math.round(((H.nextSurge??10)-H.t)*10)/10)}
   if(H.mode==="patch")s.tm=H.teams.map(T=>({n:T.n,c:T.c,f:T.f,g:T.g}));
   if(FREE())s.t=Math.round(H.t),s.len=H.len;
+  if(H.phase==="end")s.rk=ranked().slice(0,60).map(p=>p.pid);
   return s;
 }
 function broadcast(now){
@@ -3256,7 +3277,7 @@ async function joinRemote(gid){
     $("connBack").hidden=false;C.lost=setTimeout(()=>{if(C&&!C.snap)connFail("No game with ID "+gid+" right now. Check the number on the projector.")},6000);
   }catch(_){connFail("Couldn't connect. Try again in a moment.")}
 }
-function gameGone(msg){if(!C)return;clearInterval(C.resend);clearInterval(C.watch);C.gone=true;$("connT").textContent="Game over";$("connS").textContent=msg;$("connBack").hidden=false;sv("dev","dvConn")}
+function gameGone(msg){if(!C)return;{const me=C.snap&&C.snap.ps.find(p=>p.i===C.pid);if(me&&C.snap.ph!=="lobby")msg+=" You finished with "+(C.snap.m==="lava"?(me.x?"a melted pillar":"height "+Math.floor(me.h)):C.snap.m==="pick"?me.s+" coins":C.snap.m==="patch"?me.s+" patches":me.s+" points")+"."}clearInterval(C.resend);clearInterval(C.watch);C.gone=true;$("connT").textContent="Game over";$("connS").textContent=msg;$("connBack").hidden=false;sv("dev","dvConn")}
 function connFail(msg){$("connT").textContent="Hmm, no game found";$("connS").textContent=msg;$("connBack").hidden=false;sv("dev","dvConn")}
 $("connBack").onclick=()=>{try{sessionStorage.removeItem("pockit-cur")}catch(_){}endAll();C=null;page("home")};
 function showName(){
@@ -3410,7 +3431,7 @@ function endView(s,m){
   if(s.m==="patch"){const T=[...s.tm].map((t,i)=>({...t,i})).sort((a,b)=>b.f/b.g-a.f/a.g);const mine=T.findIndex(t=>t.i===m.t);
     $("endPlace").textContent=T[0].f/T[0].g===T[T.length-1].f/T[T.length-1].g?"It's a tie!":mine===0?"Your team won!":"Your team placed "+ord(mine+1)+"!";
     $("endStats").innerHTML=[[m.s,"patches you sewed"],[s.tm[m.t]?s.tm[m.t].f:0,"team patches"],[ord(mine+1),"team place"]].map(x=>`<div class="label"><b>${esc(x[0])}</b><small>${x[1]}</small></div>`).join("")}
-  else{const r=rank(s),key=p=>s.m==="lava"?(p.x?-1:p.h):p.s,place=r.filter(p=>key(p)>key(m)).length+1;$("endPlace").textContent=place<=3?"You placed "+ord(place)+"!":"Nice game! You placed "+ord(place);
+  else{const r=rank(s),key=p=>s.m==="lava"?(p.x?-1:p.h):p.s,place=s.rk&&s.rk.includes(C.pid)?s.rk.indexOf(C.pid)+1:r.filter(p=>key(p)>key(m)).length+1;$("endPlace").textContent=place<=3?"You placed "+ord(place)+"!":"Nice game! You placed "+ord(place);
     $("endStats").innerHTML=[[s.m==="lava"?(m.x?"melted":Math.floor(m.h)):m.s,s.m==="classic"?"points":s.m==="pick"?"coins":"height"],[place+"/"+r.length,"place"],[m.b||0,"best streak"]].map(x=>`<div class="label"><b>${esc(x[0])}</b><small>${x[1]}</small></div>`).join("")}
   if(newP)$("endStats").insertAdjacentHTML("afterend",`<div class="newpock">${pock(newP[0])}New Pock unlocked!</div>`);else document.querySelectorAll("#dvEnd .newpock").forEach(x=>x.remove());
   sv("dev","dvEnd");
