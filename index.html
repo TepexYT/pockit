@@ -472,6 +472,7 @@ dialog::backdrop{background:#1b1f3bb0}
       <div class="lens" id="lens"></div>
       <div>
         <label class="opt"><span>Students choose their names<small>Turn off to give everyone a random name.</small></span><input type="checkbox" id="optNames" checked></label>
+        <label class="opt"><span>Strict name filter<small>Also blocks mild words like "stupid" or "poop". Swears and slurs are always blocked.</small></span><input type="checkbox" id="optFilter" checked></label>
         <label class="opt"><span>Allow late joining<small>Students can join after the game starts.</small></span><input type="checkbox" id="optLate" checked></label>
       </div>
       <p class="qinfo" id="qInfo"></p>
@@ -2273,7 +2274,82 @@ body.hasSide #edit .topbar{justify-content:flex-end}
 
 #login .dob select{background:#fffdf8!important;border:2px solid #e7ddcb!important;border-radius:12px;font-weight:700;font-size:17px;color:#1b1f3b!important;height:52px;padding:0 14px}
 [data-theme="dark"] #login .dob select{background:#12152b!important;border-color:#2b3052!important;color:var(--ink)!important}
+
+/* v16.2: one clean Game ID box, one focus ring */
+.joinbox{align-items:center}
+.joinbox .tag,[data-theme="dark"] .joinbox .tag{background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;padding:0 0 0 14px!important;min-height:0}
+.joinbox .tag::before,.joinbox .tag::after{display:none!important}
+.joinbox .tag input,.joinbox .tag input:focus,.joinbox .tag input:focus-visible,[data-theme="dark"] .joinbox .tag input{background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;border-radius:0!important}
+.joinbox:focus-within{border-color:var(--brand)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)!important}
+[data-theme="dark"] .joinbox{background:#1e2346!important;border-color:#343a66!important}
+[data-theme="dark"] .joinbox:focus-within{border-color:#8fa0ff!important;box-shadow:0 0 0 4px #8fa0ff2e!important}
+[data-theme="dark"] .joinbox .tag input{color:#fff!important}
+[data-theme="dark"] .joinbox .tag input::placeholder{color:#8f95b8!important}
 </style>
+<script>
+/*! nameIsBad() - client-side username / nickname filter for kids' games.
+ * Approach ported from the ideas in "obscenity" by jo3-l (MIT License,
+ * https://github.com/jo3-l/obscenity): normalize text (lowercase, strip accents,
+ * resolve look-alike letters and leetspeak, collapse repeated letters) and match
+ * against a blocklist with a whitelist to avoid false positives (Scunthorpe problem).
+ * Word list compiled from obscenity's English dataset + whitelist (MIT, (c) jo3-l)
+ * and "List of Dirty, Naughty, Obscene, and Otherwise Bad Words" by Shutterstock /
+ * LDNOOBW contributors (CC BY 4.0, https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words),
+ * selected and modified for usernames. The list below is lightly encoded
+ * (reversed + base64) so the words are not plain text in page source.
+ * Decisions: standalone "Dick" is blocked (nickname almost always a joke at ages 10-18);
+ * Dickens/Dickinson/Dickson, Cocktail, Cumming, Cassidy, Sussex etc. are allowed.
+ * Usage: nameIsBad("CoolKid22") -> false ; nameIsBad("b.a.d.w.o.r.d") -> true if listed
+ */
+(function (w) {
+  var D = 'ZWx0dGF3dCx1a3VmLGtuYXdzLG9vYm9vYixsaWVocyx5Z3JvcCxwYXJjcyxyZXRlbW9kZXAsb2RlcHJvdCxsa2NpcnAscml6YW4sbm9zcmVrY2lkLG5ydWJrY29jLHJlcHBhcixkZXBwYXIsdG5lbWVzLHlucm9odCxkcm9mbGltLGl6YW5nLHlncm9lLHJlbm5vYixyZXRhd3QsdG5hZHJhdGVyLGVreWRuYXYsaW5vcmdlbixvcmdlbmV0bm9tLHJlZ2dpbnMsZW5vdHNpbmVwLHRzaXBhcmVodCxkZWVzZXBhcix0ZXBhcmFwLGVwYXJlaHQsemVwYXJ0LGVwYXJjLGVwYXJjcyxlcGFyZCxlcGFyZyx4ZXNpbnUsdGV0eGVzLHRuYXR4ZXMsbm90eGVzLHhlc2VsZGRpbSx4ZXNzZXcseGVzc2UseGVzc3VzLGxlaW5hcHNyZWtjb2MsZWxrY29jLGtjb2NyZWh0YWV3LGtjb2NlbWFnLHllbmtjb2MsaGNhb3JrY29jLGxlaXRha2NvYyxvb3Rha2NvYyxsaWF0a2NvYyx0aXBrY29jLGtjb2NlbHR0dWhzLGtjb2Nkb293LGtjb2NiYWIsa2NvY2hjdGloLGtjb2NuYWgsa2NvY2FlcCx5cm9rY2lkLGtjaWRlbmViLG5vc2tjaWQsbm9zbmlrY2lkLHNuZWtjaWQsZXByb2h0bnVjcyxhdGloc28sYXRpaHN1LGF0aWhzaSxhdGloc2EsZWthdGlocyxla2F0aWlocztrbml3dCxub29wLHBhZixzeWssdG9odCxzZW9oLGVvaCxvbW9oLHBhaixpa2FwLGtjaXBzLGNpcHMsc25vb2Msbm9vYyxnaW4sYWdpbixzdW5hLGxhbmEsc211YyxtdWMsc3RpdCx0aXQsbGllaCxzZ2FmLGdhZixlc3JhLHNzYTtnbm9odCxhdGlsb2wsdGlhYmxpYWosZXN0YW9nLHl0aWxhaXRzZWIsc3VnbmlsaW5hLHN1Z25pbGlubnVjLG9pdGFsbGVmLHRhb3JodHBlZWQsZWlwbWFlcmMsZWtha2t1Yix0dWxzbXVjLHRvaHNtdWMsZ2dhZix0b2dnYWYsZWlrcmFkLGV5ZXRuYWxzLGVsYW1laHMsYW1nZW1zLGZlZXVxLGdub2xoY3MsZWxwcGluLGVpdHRpdCx5dHRpdCxrY2lycCxrY29sbG9iLHBhcmMsc3NpcCxmbGVzcnVveWxsaWssa29vZyxkYWVobGV3b3QsZGFlaGdhcixyZW5hZWIsa2NhYnRldyxla2lrLGtuaWhjLGdub2hjZ25paGMsb3JnZW4sZWt5ZCx5bm5hcnQsZHJhdGVyLGxpZWhnZWlzLHJld29wZXRpaHcsa2trLHJlbHRpaCxpemFuLGd1bHB0dHViLGVsb2h0dHViLGVsb2hlc3JhLHNzYWRyYWwsc3NhZGFiLHNzYXRyYW1zLHNzYXltc3Npayxzc2FnaWIsc3NhdGFmLHNzYWtjYWosc3NhYm11ZCxud29sY3NzYSxrY2lsc3NhLGVjYWZzc2EsZXBpd3NzYSx0YWhzc2EsZWxvaHNzYSxlaGN1b2Qsa25ha3MscmVrb29oLHRzZWxvbSxvZGVwLHRzZWNuaSxnbmFiZ25hZyxmZm9rY2FqLGZmb2tyZWosYnJ1dHNhbSxuZW1lcyxtdXRvcmNzLGVsY2l0c2V0LHJlbm9iLHRpbGMsZmxpbSxlZHVuLHlucm9oLGlhdG5laCx5Z3JvLG1zYWdybyxib2ptaXIsYm9qZG5haCxib2p3b2xiLGRyYXRzYWIsdGF3dCxrbmF3LHp6aWosb2RsaWQsYm9vYix4ZXMsdHNpcGFyLGVwYXIsbnJvcCxrY29jLGtjaWQsYW5pZ2F2LHNpbmVwLHlzc3VwLHR1bHMsZXJvaHcsaGN0YWliLGhjdGliLGFiYmluLGdnaW4sdG51Yyx0aWhzLHF1ZixrY3VocCxrY3ZmLGtjZix0bnVrLGt1ZixrY3Vm';
+  var raw = (typeof atob === 'function' ? atob(D) : Buffer.from(D, 'base64').toString('binary'))
+    .split('').reverse().join('').split(';');
+  // turn "ass" into /a+s{2,}/ so repeated letters ("fuuuck", "asss") still match
+  function rx(word) {
+    return word.replace(/(.)\1*/g, function (m, c) {
+      return c + (m.length > 1 ? '{' + m.length + ',}' : '+');
+    });
+  }
+  function group(list, anchor) {
+    return new RegExp(anchor ? '^(?:' + list.map(rx).join('|') + ')$' : list.map(rx).join('|'), 'g');
+  }
+  var SUB = group(raw[0].split(',')), TOK = group(raw[1].split(','), 1), WL = group(raw[2].split(','));
+  // look-alike letters (Cyrillic/Greek) -> latin
+  var CONF = { '\u0430': 'a', '\u0435': 'e', '\u043e': 'o', '\u0440': 'p', '\u0441': 'c', '\u0443': 'y', '\u0445': 'x',
+    '\u0456': 'i', '\u0455': 's', '\u043a': 'k', '\u043c': 'm', '\u043d': 'h', '\u0442': 't', '\u0432': 'b',
+    '\u03bf': 'o', '\u03b1': 'a', '\u03b9': 'i', '\u03ba': 'k', '\u03c1': 'p', '\u03c5': 'u', '\u03bd': 'v',
+    '\u00df': 'ss', '\u00f8': 'o', '\u0111': 'd', '\u0142': 'l', '\u00e6': 'ae' };
+  var LEET = { '0': 'o', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '9': 'g', '6': 'g', '@': 'a',
+    '$': 's', '!': 'i', '(': 'c', '+': 't', '\u20ac': 'e', '\u00a2': 'c' };
+  function check(str, one) {
+    var s = str.replace(/[01|]/g, function (c) { return c === '0' ? 'o' : one; })
+      .replace(/[^a-z]/g, function (c) { return LEET[c] || ' '; });
+    var parts = s.split(' '), toks = [], run = '';
+    for (var i = 0; i < parts.length; i++) {        // join spaced-out letters: "a b c" -> "abc"
+      var p = parts[i];
+      if (p.length === 1) { run += p; continue; }
+      if (run) { toks.push(run); run = ''; }
+      if (p) toks.push(p);
+    }
+    if (run) toks.push(run);
+    var full = toks.join('');
+    toks.push(full);
+    for (i = 0; i < toks.length; i++) { TOK.lastIndex = 0; if (TOK.test(toks[i])) return true; }
+    var cleaned = full.replace(WL, '_');
+    SUB.lastIndex = 0;
+    return SUB.test(cleaned);
+  }
+  w.nameIsBad = function (s) {
+    if (s == null) return false;
+    s = String(s).slice(0, 64).normalize('NFKD').replace(/[\u0300-\u036f\u200b-\u200f\u2060\ufeff]/g, '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()
+      .replace(/[^\x00-\x7f]/g, function (c) { return CONF[c] || c; });
+    return check(s, 'i') || check(s, 'l');
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
 <script>
 /* qrcode-generator 1.4.4 (c) 2009 Kazuhiko Arase, MIT license */
 var qrcode = function() {
@@ -3972,10 +4048,11 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");re
 const BADW=["shithead","dickhead","mikehunt","ahole","biatch","fuck","fuk","fck","bitch","nigg","fagg","porn","slut","whore","hitler","dildo","pussy","cocaine","retard","rapist","dumbass","jackass","asshole"];
 const BADX=["shit","shitty","cunt","nazi","nazis","penis","vagina","boob","boobs","cock","sexy","horny","nude","naked","stfu","wtf","kys","bastard","weed","ass","sex","fag","dick","rape","butt","poop","pee","kill","die","hoe","cum","tit","tits","damn","hell","fat","ugly","stupid","dumb","loser","idiot","crap"];
 const normName=s=>String(s).toLowerCase().replace(/[0@4]/g,m=>({"0":"o","@":"a","4":"a"})[m]).replace(/[1!|]/g,"i").replace(/3/g,"e").replace(/[5$]/g,"s").replace(/7/g,"t").replace(/v(?=ck)/g,"u");
-const BAD={test(name){const n=normName(name),flat=n.replace(/[^a-z]/g,""),squash=flat.replace(/(.)\1+/g,"$1");
+const BADMILD={test(name){const n=normName(name),flat=n.replace(/[^a-z]/g,""),squash=flat.replace(/(.)\1+/g,"$1");
   if(BADW.some(w=>flat.includes(w)||squash.includes(w.replace(/(.)\1+/g,"$1"))))return true;
   if(BADX.includes(flat)||BADX.includes(squash))return true;
   return n.split(/[^a-z]+/).some(t=>BADX.includes(t)||BADX.includes(t.replace(/(.)\1+/g,"$1")));}};
+const BADHARD={test:n=>!!(typeof window.nameIsBad==="function"&&window.nameIsBad(String(n)))};const BAD={test:n=>BADHARD.test(n)||BADMILD.test(n)};
 const cleanName=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim().slice(0,16);
 function countUp(el,to){const from=+el.dataset.v||0;el.dataset.v=to;if(from===to){el.textContent=to;return}const t0=performance.now(),d=600;const f=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
@@ -4106,7 +4183,7 @@ const PACKS=[{id:"stitch",n:"Stitch Pack",price:150,odds:{u:.72,r:.24,e:.035,l:.
  {id:"legend",n:"Legend Pack",price:900,odds:{u:0,r:.30,e:.50,l:.20},col:"#7c4dff",col2:"#4b2590",tag:"Legendary guaranteed within 10"}];
 function rollPack(p){const x=Math.random();let acc=0,rar="u";for(const k of ["l","e","r","u"]){acc+=p.odds[k]||0;if(x<acc){rar=k;break}}if(p.id==="legend"){W.pity=(W.pity||0)+1;if(W.pity>=10)rar="l";if(rar==="l")W.pity=0}const pool=SKINS.filter(z=>z[2]===rar);return pool[Math.floor(Math.random()*pool.length)][0]}
 function grant(id){const dup=W.own[id]>0;W.own[id]=(W.own[id]||0)+1;let back=0;if(dup){back=RAR[SKIN[id].r].dup;W.t+=back}wSave();return {dup,back}}
-let ME=store.get("pockit-user",null);
+let ME=store.get("pockit-user",null);if(ME&&ME.name&&BAD.test(ME.name)){ME.name=myName().replace(/ /g,"");store.set("pockit-user",ME)}
 function renderAuth(){setTimeout(()=>sideSync(),0);
   $("homeAuth").innerHTML=`<button class="ghost shopbtn" data-go="shop" aria-label="Shop"><span class="tok" aria-hidden="true"></span><b data-tok>${W.t.toLocaleString()}</b><span class="sbl">Shop</span></button> `+(ME?`<button class="sew" id="toMine">My sets</button>`:`<button class="ghost" id="hLogin">Log in</button> <button class="sew" id="hSignup">Sign up</button>`);
   $("meChip").innerHTML=ME?`<span class="rart">${roleArt(ME.role)}</span><span class="mcn">${esc(ME.name)}</span><svg class="chev" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5"/></svg>`:"";
@@ -4167,6 +4244,7 @@ applyPrefs();
 let signup=false,role="teacher";
 function openLogin(isSignup){signup=isSignup;$("lgMsg").textContent="";$("lgTitle").textContent=signup?"Make your account":"Log in";$("lgSwap").textContent=signup?"Log in":"Sign up";$("roles").hidden=!signup;$("lgGo").textContent=signup?"Create account":"Log in";$("gTxt").textContent=signup?"Sign up with Google":"Continue with Google";$("lgPass").autocomplete=signup?"new-password":"current-password";$("dobRow").hidden=!signup;$("forgot").hidden=signup;page("login");chkLogin()}
 $("lgSwap").onclick=()=>openLogin(!signup);
+$("optFilter").checked=store.get("pockit-optfilter",true);$("optFilter").onchange=e=>store.set("pockit-optfilter",e.target.checked);
 {const y=$("dobY"),now=new Date().getFullYear();for(let k=now;k>=now-100;k--)y.insertAdjacentHTML("beforeend",`<option value="${k}">${k}</option>`)}
 const AGEKEY="pockit-agecheck";
 function ageBlocked(){try{const t=+localStorage.getItem(AGEKEY)||0;return Date.now()-t<864e5}catch(_){return false}}
@@ -4182,12 +4260,14 @@ function signIn(name){ME={name:name.slice(0,24)||"Teacher",c:pick(COL),role:sign
 const lgErr=t=>{$("lgMsg").textContent=t;$("lgMsg").classList.toggle("bad",!!t)};
 const toEmail=u=>u.includes("@")?u:u.toLowerCase().replace(/[^a-z0-9._-]/g,"")+"@users.pockit.app";
 async function afterAuth(u,nameHint){const prof=await loadCloud(u);const rl=signup?role:(prof.role||"teacher");
-  ME={name:(nameHint||u.displayName||(u.email||"Teacher").split("@")[0]).split(" ")[0].slice(0,24),c:prof.c||pick(COL),role:rl,uid:u.uid};store.set("pockit-user",ME);
+  let nm0=(nameHint||u.displayName||(u.email||"Teacher").split("@")[0]).split(" ")[0].slice(0,24);if(BAD.test(nm0)){nm0=(prof.name&&!BAD.test(prof.name))?prof.name:myName().replace(/ /g,"");u.updateProfile({displayName:nm0}).catch(()=>{})}
+  ME={name:nm0,c:prof.c||pick(COL),role:rl,uid:u.uid};store.set("pockit-user",ME);
   FB.db.ref("users/"+u.uid+"/profile").update({role:rl,c:ME.c,name:ME.name}).catch(()=>{});renderAuth();$("lgPass").value="";lgErr("");
   if(ME.role==="student"){page("home");$("joinMsg").textContent="Hi "+ME.name+"! Type the Game ID or homework code from your teacher.";$("homeId").focus()}else goDash()}
 $("lgForm").onsubmit=async e=>{e.preventDefault();if($("lgGo").disabled)return;if(signup&&(ageBlocked()||ageOk()===false)){under13();return}const u=$("lgUser").value.trim(),pw=$("lgPass").value;
-  await FB.ready;if(!FB.on){signIn(u.split("@")[0]);return}
+  await FB.ready;if(!FB.on){if(signup&&BAD.test(u.split("@")[0])){lgErr("That username isn't allowed. Pick a different one.");return}signIn(u.split("@")[0]);return}
   if(!u.includes("@")&&!/^[A-Za-z0-9._-]{3,20}$/.test(u)){lgErr("Usernames are 3–20 letters, numbers, dots, dashes or underscores.");return}
+  if(signup&&BAD.test(u.split("@")[0])){lgErr("That username isn't allowed. Pick a different one.");$("lgUser").focus();return}
   const go=$("lgGo"),was=go.textContent;go.disabled=true;go.textContent=signup?"Creating your account…":"Logging in…";lgErr("");
   try{let cred;if(signup){cred=await FB.auth.createUserWithEmailAndPassword(toEmail(u),pw);await cred.user.updateProfile({displayName:u.split("@")[0]}).catch(()=>{})}else cred=await FB.auth.signInWithEmailAndPassword(toEmail(u),pw);
     await afterAuth(cred.user,u.split("@")[0])}
@@ -4400,7 +4480,7 @@ function startHost({remote,again,hw,solo}){if(again&&H&&H.solo)solo=true;
   endAll();
   const gid=oldGid||String(Math.floor(rnd(100000,999999)));
   const qs=(HS.mode==="classic"?shuffle(set.qs).slice(0,Math.min(30,set.qs.length)):set.qs).map(q=>{const z=shufA(q);return {q:q.q,a:z.a,r:z.r,img:safeImg(q.img),alt:String(q.alt||"").slice(0,120),t:+q.t||0,tf:!!q.tf,asked:0,ok:0,cnt:[0,0,0,0]}});
-  H={alone:!!(hw||solo),gid,mode:HS.mode,title:set.title,qs,qtime:HS.qtime,len:HS.len,remote,names:hw||solo?true:$("optNames").checked,solo:!!solo,late:$("optLate").checked,hw:hw||null,lastTick:performance.now(),evN:0,players:[],ban:[],phase:"lobby",pt:0,t:0,lava:-3,qi:-1,ans:{},over:false,sendAt:0,setqI:0,teams:[]};
+  H={alone:!!(hw||solo),gid,mode:HS.mode,title:set.title,qs,qtime:HS.qtime,len:HS.len,remote,names:hw||solo?true:$("optNames").checked,filt:hw||solo?true:$("optFilter").checked,solo:!!solo,late:$("optLate").checked,hw:hw||null,lastTick:performance.now(),evN:0,players:[],ban:[],phase:"lobby",pt:0,t:0,lava:-3,qi:-1,ans:{},over:false,sendAt:0,setqI:0,teams:[]};
   $("live").className="page on "+(remote?"host":"demo")+(hw||solo?" hwmode alone":"")+((hw||solo)?((HS.mode==="classic"||HS.mode==="td")?" solo1":" solo2"):"");page("live");if(!remote)showTab("dev");
   $("stripTxt").textContent=solo?"Solo · "+set.title+" · just you. Pick a Pock and press Start.":hw?"Homework: "+set.title+". Use your real name so your teacher sees your score.":remote?"Live game · Game ID "+gid.slice(0,3)+" "+gid.slice(3)+". Click a player in the lobby to remove them.":"Practice round: the projector and your Chromebook, side by side (tabs on small screens). Classmates are bots.";
   $("gid").textContent=gid.slice(0,3)+" "+gid.slice(3);["cqId","gid2","gid4","gid5","gid6","gid7"].forEach(id=>$(id).textContent="ID "+gid);$("pjMode").textContent=MODES[H.mode].name;
@@ -4448,7 +4528,7 @@ const isMine=pid=>C&&C.pid===pid&&C.local;
 function engJoin({pid,name,c,bot}){
   if(!H||H.ban.includes(pid))return;let p=H.players.find(x=>x.pid===pid);
   if(!p&&H.phase!=="lobby"&&!H.late)return;
-  name=String(name).slice(0,16);if(!bot&&(BAD.test(name)||!name)){H.rename=H.rename||{};name=H.rename[pid]||(H.rename[pid]=myName())}
+  name=String(name).slice(0,16);if(!bot&&((H.filt!==false?BAD:BADHARD).test(name)||!name)){H.rename=H.rename||{};name=H.rename[pid]||(H.rename[pid]=myName())}
   {const base=name;let k=2;while(H.players.some(x=>x.pid!==pid&&x.name.toLowerCase()===name.toLowerCase()))name=(base.slice(0,13)+" "+(k++));}
   if(p){if(p.name!==name||p.c!==c){p.name=name;p.c=c;const el=document.querySelector(`#chips [data-pid="${CSS.escape(pid)}"]`);if(el){paintPock(el.querySelector(".pock"),c);el.querySelector(".nm").textContent=isMine(pid)?"You":name}}return}
   if(H.players.length>=60)return;
@@ -4808,7 +4888,7 @@ function snap(){
   const row=p=>{const r=[p.pid,p.run,p.lastN,p.last?p.last.ok:-1,p.last?p.last.pts:0];
     if(H.mode==="lava")r.push(Math.round(p.h*10)/10,p.melted?1:0,p.streak);else if(H.mode==="race")r.push(Math.round((p.d||0)*10)/10,p.fin||0,H.t-(p.turbo??-99)<2.5?1:0);else if(H.mode==="td")r.push(p.score||0,p.wave||1,p.lives??20);else if(H.mode==="patch")r.push(p.score,p.team);else if(H.mode==="pick")r.push(p.coins,p.picks,(p.shieldUntil||0)>H.t?1:(p.robbedUntil||0)>H.t?2:0);else r.push(p.score);
     r.push(p.best);return r};
-  const s={al:H.alone?1:0,g:H.gid,k:H.hb=(H.hb||0)+1,m:H.mode,ph:H.phase,qn:H.qs.length,nm:H.names?1:0,lj:H.late?1:0,ps:P.map(row)};
+  const s={al:H.alone?1:0,g:H.gid,k:H.hb=(H.hb||0)+1,m:H.mode,ph:H.phase,qn:H.qs.length,nm:H.names?1:0,nf:H.filt===false?0:1,lj:H.late?1:0,ps:P.map(row)};
   // names travel in small rotating batches; devices remember them
   const top=ranked().slice(0,5);H.nmI=(H.nmI||0);const N={};top.forEach(p=>N[p.pid]=[p.name,p.c]);
   for(let k=0;k<10&&H.players.length;k++){const p=H.players[(H.nmI+k)%H.players.length];N[p.pid]=[p.name,p.c]}H.nmI=(H.nmI+10)%Math.max(1,H.players.length);
@@ -4868,10 +4948,11 @@ function showName(){
   $("nameGo").disabled=open;sv("dev","dvName");if(open)setTimeout(()=>$("nickIn").focus(),60);
 }
 $("joinGo").onclick=showName;
-$("nickIn").addEventListener("input",()=>{const v=cleanName($("nickIn").value);const bad=BAD.test(v);$("nameGo").disabled=v.length<2||bad;$("nameMsg").textContent=bad?"Let's pick a different name.":v.length<2?"Type at least 2 letters.":"Looking good!"});
+const nickFilt=()=>!(C&&C.snap&&C.snap.nf===0);
+$("nickIn").addEventListener("input",()=>{const v=cleanName($("nickIn").value);const bad=(nickFilt()?BAD:BADHARD).test(v);$("nameGo").disabled=v.length<2||bad;$("nameMsg").textContent=bad?"That name isn't allowed. Try another one, or tap Random.":v.length<2?"Type at least 2 letters.":"Looking good!"});
 $("nickIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("nameGo").disabled)$("nameGo").click()});
 $("newName").onclick=()=>{C.name=myName();if(C.typeName){$("nickIn").value=C.name;$("nickIn").dispatchEvent(new Event("input"))}else $("nick").textContent=C.name};
-$("nameGo").onclick=()=>{if(C.typeName){const v=cleanName($("nickIn").value);if(v.length<2||BAD.test(v))return;C.name=v}C.joined=true;try{if(!C.local){sessionStorage.setItem("pockit-me-"+C.gid,JSON.stringify({name:C.name,c:C.c}));sessionStorage.setItem("pockit-cur",JSON.stringify({gid:C.gid,t:Date.now()}))}}catch(_){}sendJoin();drawPick();sv("dev","dvPick")};
+$("nameGo").onclick=()=>{if(C.typeName){const v=cleanName($("nickIn").value);if(v.length<2||(nickFilt()?BAD:BADHARD).test(v))return;C.name=v}C.joined=true;try{if(!C.local){sessionStorage.setItem("pockit-me-"+C.gid,JSON.stringify({name:C.name,c:C.c}));sessionStorage.setItem("pockit-cur",JSON.stringify({gid:C.gid,t:Date.now()}))}}catch(_){}sendJoin();drawPick();sv("dev","dvPick")};
 function sendJoin(){if(C.local)engJoin({pid:C.pid,name:C.name,c:C.c});else if(GRP)GRP.presence({g:C.gid,role:"p",pid:C.pid,name:C.name,c:C.c}).catch(()=>{})}
 function drawPick(){const n=played(),un=SPECIAL.filter(x=>n>=x[1]).length;
   $("pgrid").innerHTML=COL.map((c,i)=>`<button data-c="${c}" class="${c===C.c?"on":""}" aria-label="${COLN[i]||"Colour"} Pock" aria-pressed="${c===C.c}" style="animation:tileIn .35s ${i*.03}s backwards">${pp(c,null)}</button>`).join("")+SKINS.filter(k=>W.own[k[0]]>0).map((k,i)=>`<button data-c="s:${k[0]}" class="${"s:"+k[0]===C.c?"on":""} r-${k[2]}" aria-label="${esc(k[1])} Pock" aria-pressed="${"s:"+k[0]===C.c}" style="animation:tileIn .35s ${(12+i)*.03}s backwards">${pp("s:"+k[0],null)}</button>`).join("")+[].map(([c,k],i)=>n>=k?`<button data-c="${c}" class="${c===C.c?"on":""}" aria-label="Pick this bonus Pock" style="animation:tileIn .35s ${(12+i)*.03}s backwards">${pp(c,null)}</button>`:`<button disabled class="lk" aria-label="Locked: play ${k} game${k===1?"":"s"} to unlock" title="Play ${k} game${k===1?"":"s"} to unlock">${pp("#000",null,"locked")}<small>${k} game${k===1?"":"s"}</small></button>`).join("");
