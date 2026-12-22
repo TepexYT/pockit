@@ -3080,8 +3080,11 @@ html.calm .pkhold svg{animation:none!important}
 [data-theme="dark"] #dvEnd .endact{background:linear-gradient(0deg,#222a7a 72%,#222a7a00)}#live.player #dvEnd .endact{position:static;background:none}
 .steals .gamb.safe{grid-column:1/-1;flex-direction:row;justify-content:center;gap:14px;padding:10px 16px}.steals .gamb.safe .gpk svg,.steals .gamb.safe svg{width:min(12cqw,56px)}
 .pock>i.afire{display:block!important;background:url(td/fire.webp) 0 0/1600% 300% no-repeat}.pock>i.afire.f4{background-position-y:50%}.pock>i.afire.f5{background-position-y:100%}
+.tdqq:has(.why){flex-direction:column!important;gap:5px!important}.tdqq .why{margin:0!important;padding:0!important;max-width:none!important;border:0!important}
+@container (max-width:430px){.tdtop .dva{display:none!important}.tdst{padding:5px 8px}}
+@container (max-width:350px){.tdtop{gap:4px!important;font-size:12.5px!important}.tdst{padding:5px 7px}.tdgo{padding:0 9px}}
 </style>
-<script src="sets.js?v=19.0"></script>
+<script src="sets.js?v=19.1"></script>
 <script>
 /*! nameIsBad() - client-side username / nickname filter for kids' games.
  * Approach ported from the ideas in "obscenity" by jo3-l (MIT License,
@@ -4873,7 +4876,7 @@ const scoreOf=p=>H.mode==="classic"?p.score:H.mode==="pick"?p.coins:H.mode==="la
 const QLIM=300,ALIM=120;
 function siteToast(msg,act){let t=document.getElementById("siteToast");if(!t){t=document.createElement("div");t.id="siteToast";t.className="sitetoast label";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),act?7000:Math.max(2600,1200+msg.length*55))}
 const okColor=c=>/^#[0-9a-fA-F]{6}$/.test(c)||(/^s:[a-z]{2,12}$/.test(c||"")&&SKIN[c.slice(2)])?c:"#ffb703";
-const VER="19.0";
+const VER="19.1";
 async function verCheck(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===VER)return;
   const pg=(document.querySelector(".page.on")||{}).id;if(!["home","dash","shop","pocks","plus","shome"].includes(pg)||(typeof H!=="undefined"&&H&&!H.over)||(typeof C!=="undefined"&&C&&!C.gone&&C.joined)||document.querySelector("dialog[open]")||!$("packOv").hidden||$("homeId").value)return;
   let k={};try{k=JSON.parse(sessionStorage.getItem("pockit-upd")||"{}")||{}}catch(_){}if(k.v===v&&(k.n>=4||Date.now()-k.at<24e4))return;sessionStorage.setItem("pockit-upd",JSON.stringify({v,n:(k.v===v?k.n:0)+1,at:Date.now()}));location.reload()}catch(_){}}
@@ -6656,7 +6659,8 @@ function tdBegin(mi,df,old){const map=TDM[mi],D=TDD[df]||TDD[1];$("tdStart").hid
 function stopTD(){clearTimeout(tdAuto);$("tdStart").hidden=true;$("tdPick").hidden=true;$("tdGhost").hidden=true;$("live").classList.remove("tdw");if(!TD)return;cancelAnimationFrame(TD.raf);if(TD.ro)TD.ro.disconnect();$("tdMenu").hidden=true;$("tdBoss").hidden=true;TD=null}
 function tdTip(t){const e=$("tdTip");e.textContent=t;e.hidden=!t}
 function tdResize(){if(!TD)return;const cv=TD.cv,box=cv.parentElement.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(box.width<20||box.height<20)return;
-  const lay=box.height>box.width*.86?TD.map.P:TD.map.L;
+  /* the shape is picked once and only changes when the screen is turned, so a long explanation never moves the animals */
+  const turn=!TD.lay||Math.abs(box.width-TD.lw)>box.width*.2;if(turn)TD.lw=box.width;const lay=!turn?TD.lay:box.height>box.width*.86?TD.map.P:TD.map.L;
   if(TD.lay&&TD.lay!==lay){const T=Object.values(TD.cells);TD.cells={};TD.n=0;TD.lay=lay;TD.en=[];TD.shots=[];const free=[...Array(lay.W*lay.H).keys()].filter(i=>!lay.path.has(i));T.forEach((t,i)=>{if(free[i]!=null)tdPut(free[i],t.k,t.lv,t.spent)})}
   TD.lay=lay;cv.width=Math.max(10,Math.round(box.width*dpr));cv.height=Math.max(10,Math.round(box.height*dpr));cv.style.width=box.width+"px";cv.style.height=box.height+"px";
   const S=Math.min(cv.width/(lay.W+.3),cv.height/(lay.H+.3));TD.S=S;TD.ox=(cv.width-lay.W*S)/2;TD.oy=(cv.height-lay.H*S)/2;TD.bg=null;TD.spr={}}
