@@ -3117,7 +3117,7 @@ html.calm .pkhold svg{animation:none!important}
 [data-theme="dark"] .rdb i.on{background:linear-gradient(#ffb347,#f57a14)!important;border-color:transparent!important}
 [data-theme="dark"] .rdp.low .rdb i.on{background:linear-gradient(#ff6a4a,#d92512)!important}
 </style>
-<script src="sets.js?v=20.0"></script>
+<script src="sets.js?v=20.1"></script>
 <script>
 /*! nameIsBad() - client-side username / nickname filter for kids' games.
  * Approach ported from the ideas in "obscenity" by jo3-l (MIT License,
@@ -4927,7 +4927,7 @@ const scoreOf=p=>H.mode==="classic"?p.score:H.mode==="pick"?p.coins:H.mode==="la
 const QLIM=300,ALIM=120;
 function siteToast(msg,act){let t=document.getElementById("siteToast");if(!t){t=document.createElement("div");t.id="siteToast";t.className="sitetoast label";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),act?7000:Math.max(2600,1200+msg.length*55))}
 const okColor=c=>/^#[0-9a-fA-F]{6}$/.test(c)||isMk(c)||(/^s:[a-z]{2,12}$/.test(c||"")&&SKIN[c.slice(2)])?c:"#ffb703";
-const VER="20.0";
+const VER="20.1";
 async function verCheck(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===VER)return;
   const pg=(document.querySelector(".page.on")||{}).id;if(!["home","dash","shop","pocks","plus","shome"].includes(pg)||(typeof H!=="undefined"&&H&&!H.over)||(typeof C!=="undefined"&&C&&!C.gone&&C.joined)||document.querySelector("dialog[open]")||!$("packOv").hidden||$("homeId").value)return;
   let k={};try{k=JSON.parse(sessionStorage.getItem("pockit-upd")||"{}")||{}}catch(_){}if(k.v===v&&(k.n>=4||Date.now()-k.at<24e4))return;sessionStorage.setItem("pockit-upd",JSON.stringify({v,n:(k.v===v?k.n:0)+1,at:Date.now()}));location.reload()}catch(_){}}
@@ -5683,7 +5683,7 @@ async function hostWire(g,keep,resume){
     if(resume)await g.base.update({hostOn:true});
     else{try{await g.base.update({host:uid,meta:{mode:H.mode,title:H.title.slice(0,80),created:FB.TS},hostOn:true,state:null,inbox:null,qs:null})}
       catch(err){if((H.idTries=(H.idTries||0)+1)>4)throw err;const ng=String(Math.floor(rnd(100000,999999)));H.gid=ng;$("gid").textContent=ng;["cqId","gid2","gid4","gid5","gid6","gid7"].forEach(id=>$(id).textContent="ID "+ng);$("qr").innerHTML=realQR(ng);const g2=await joinGroup(ng);return hostWire(g2,keep,false)}
-      const qs={};H.qs.forEach((q,i)=>qs[i]={q:q.q,a:q.a,r:q.r,n:H.qs.length,img:q.img||"",alt:q.alt||"",...(q.x?{x:q.x}:{})});await g.base.child("qs").set(qs);
+      const hide=H.mode==="classic"||H.mode==="lava",qs={};H.qs.forEach((q,i)=>qs[i]={q:q.q,a:q.a,n:H.qs.length,img:q.img||"",alt:q.alt||"",...(hide?{}:{r:q.r,...(q.x?{x:q.x}:{})})});await g.base.child("qs").set(qs);
       try{const old=store.get("pockit-myGame",null);if(old&&old!==gid)FB.db.ref("games/"+old+"/hostOn").once("value").then(sn=>{if(sn.val()!==true)FB.db.ref("games/"+old).remove().catch(()=>{})}).catch(()=>{});store.set("pockit-myGame",gid)}catch(_){}}
     g.base.child("hostOn").onDisconnect().set(false)}
   grpOff.push(g.on("ans",m=>{const d=m.data;if(d&&d.g===gid)engAns(d)}));
@@ -5721,7 +5721,7 @@ function engJoin({pid,name,c,bot}){
   if(p){if(p.name!==name||p.c!==c){p.name=name;p.c=c;const el=document.querySelector(`#chips [data-pid="${CSS.escape(pid)}"]`);if(el){paintPock(el.querySelector(".pock"),c);el.querySelector(".nm").textContent=isMine(pid)?"You":name}}return}
   if(H.players.length>=(H.plus?PLUS_CAP:FREE_CAP)){if(!H.fullMsg){H.fullMsg=1;siteToast(H.plus?`This game is full (${PLUS_CAP} players).`:`This game is full (${FREE_CAP} players). Plus games hold up to ${PLUS_CAP}.`)}return}
   p={pid,name,c,bot:!!bot,ans:0,acc:rnd(.55,.9),avg:rnd(3.5,8),h:0,score:0,coins:0,correct:0,total:0,melted:false,streak:0,run:0,best:0,respawns:0,lastN:0,next:rnd(2,5),last:null,i:H.players.length,team:-1,ok3:0,picks:0,shield:0};
-  if(H.phase!=="lobby"&&H.mode==="lava")p.h=Math.max(0,Math.max(H.lavaT??-3,H.nextTo??-9)+6);
+  if(H.phase!=="lobby")p.t0=H.t;if(H.phase!=="lobby"&&H.mode==="lava")p.h=Math.max(0,Math.max(H.lavaT??-3,H.nextTo??-9)+6);
   H.players.push(p);(H.seen=H.seen||{})[pid]=1;
   const w=$("chips");const em=w.querySelector(".empty");if(em)em.remove();
   w.insertAdjacentHTML("beforeend",pp(c,isMine(pid)?"You":name,isMine(pid)?"me":"",`data-pid="${esc(pid)}" title="Tap to remove" role="button" tabindex="0"`));
@@ -5772,16 +5772,18 @@ function ranked(){
   if(H.mode==="race")return P.sort((a,b)=>((a.fin||1e9)-(b.fin||1e9))||((b.d||0)-(a.d||0))||(b.correct-a.correct));
   return P.sort((a,b)=>b.score-a.score||b.correct-a.correct);
 }
+const tdWv=k=>40+12*k+14*(9+1.9*k)+(k%5===0?150+10*k:0);
+const tdCap=p=>{let s=0;for(let k=1;k<=p.wave;k++)s+=tdWv(k);return Math.round(2*(s+(p.falls||0)*3*tdWv(p.wave+3)+20*((p.correct||0)+4)+800))};
 function engAns(d){
   if(!H||H.over||H.paused)return;if(H.remote&&FB.on&&performance.now()-(H.savedAt||0)>250){H.savedAt=performance.now();setTimeout(hostSave,0)}const p=H.players.find(x=>x.pid===d.pid);if(!p||p.bot)return;
   const n=+d.n||0;if(n<=p.lastN)return;p.lastN=n;
   if(d.k==="p"){if(H.mode==="pick"&&H.phase==="game")doPick(p,d.target);broadcast(true);return}
-  if(d.k==="t"){if(H.mode==="td"&&H.phase==="game"){const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));const ow=p.wave||1;p.score=cl(d.s,0,999999);p.wave=cl(d.w,1,999);p.lives=cl(d.l,0,20);if(p.wave>ow&&p.wave%5===0)toast("dfeed",p,(isMine(p.pid)?"You":p.name)+" reached wave "+p.wave+"!");if(d.o)toast("dfeed",p,(isMine(p.pid)?"Your":p.name+"'s")+" pocket was overrun!",true)}broadcast(true);return}
+  if(d.k==="t"){if(H.mode==="td"&&H.phase==="game"){const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));const ow=p.wave||1,tw=H.remote?Math.floor(2+H.t/6.5):999;p.wave=cl(d.w,1,tw);if(d.o)p.falls=Math.min((p.falls||0)+1,1+Math.floor(H.t/15));p.score=cl(d.s,0,H.remote?tdCap(p):999999);p.lives=cl(d.l,0,20);if(p.wave>ow&&p.wave%5===0)toast("dfeed",p,(isMine(p.pid)?"You":p.name)+" reached wave "+p.wave+"!");if(d.o)toast("dfeed",p,(isMine(p.pid)?"Your":p.name+"'s")+" pocket was overrun!",true)}broadcast(true);return}
   const ch=+d.ch,secs=Math.max(0,Math.min(120,+d.secs||0));if(!Number.isInteger(ch)||ch<0||ch>3){broadcast(true);return}
-  if(H.mode==="classic"){if(H.phase==="q"&&d.qi===H.qi&&!H.ans[p.pid])H.ans[p.pid]={ch,secs:Math.max(secs,.5)}}
-  else if(H.mode==="lava"){const R=H.rd;if(H.phase==="game"&&R&&R.st==="ask"&&+d.rn===R.n&&+d.qi===R.qi&&!H.ans[p.pid]&&H.qs[R.qi].a[ch]){H.ans[p.pid]={ch,secs:Math.max(secs,.3)};if(H.alone)rdDrop()}}
+  if(H.mode==="classic"){if(H.phase==="q"&&d.qi===H.qi&&!H.ans[p.pid])H.ans[p.pid]={ch,secs:Math.max(secs,.5,H.remote?H.pt-3.5:0)}}
+  else if(H.mode==="lava"){const R=H.rd;if(H.phase==="game"&&R&&R.st==="ask"&&+d.rn===R.n&&+d.qi===R.qi&&!H.ans[p.pid]&&H.qs[R.qi].a[ch]){H.ans[p.pid]={ch,secs:Math.max(secs,.3,H.remote?R.t-3.5:0)};if(H.alone)rdDrop()}}
   else if(H.phase==="game"&&Number.isInteger(+d.qi)){const q=H.qs[+d.qi];
-    if(q&&H.t>=(p.lock||0)){const ok=ch===q.r;logAns(p,+d.qi,ch);freeAnswer(p,ok,Math.max(secs,1),q);if(!ok)p.lock=H.t+1.8}}
+    if(q&&H.t>=(p.lock||0)){if(H.remote){if((p.nA=(p.nA||0)+1)>6+(H.t-(p.t0||0))/.85){p.nA--;broadcast(true);return}}const ok=ch===q.r;logAns(p,+d.qi,ch);freeAnswer(p,ok,Math.max(secs,1),q);if(!ok)p.lock=H.t+1.8}}
   broadcast(true);
 }
 /* shrink text only as much as needed so a long question or answer is never cut off */
@@ -6118,7 +6120,7 @@ function lvDev(s,m,changed){const r=s.rd;if(!r)return;const [n,qi,st,left,T,g,fi
   if(st===2&&R.st===1)R.st=2;topBar(s,m)}
 function lvLock(ch,secs){const s=C.snap,R=C.rd,m=me();R.my={ch,n:s.fp?5:rdPts(secs,R.T,R.g)};const D=$("dans");D.classList.add("locked");D.querySelectorAll("button").forEach(b=>{b.style.animation="none";b.classList.toggle("chosen",+b.dataset.i===ch)});if(s.al)return;sfx("click",.5);const v=R.my.n*(R.fin?2:1);const t=$("stamp");t.innerHTML=`Locked in!<small>${m&&m.x?"If you're right, you climb":v+(v===1?" block":" blocks")+" if you're right"}</small>`;t.className="stamp on wait";$("cont").textContent="";$("cont").classList.add("on");say("Locked in")}
 /* right or wrong, how many blocks, and the way back in */
-function lvResult(s,m){const R=C.rd,q=freeQ(R.qi);if(!q)return;const ok=m.o===1,D=$("dans"),ch=R.my?R.my.ch:-1;C.fb=true;C.fbUntil=performance.now()+(s.al&&!ok?700:0);D.classList.remove("locked");D.classList.add("fb");D.querySelectorAll("button").forEach(x=>{x.style.animation="none";const i=+x.dataset.i;x.classList.remove("chosen");x.classList.toggle("right",i===q.r);x.classList.toggle("pickedwrong",i===ch&&ch!==q.r)});
+function lvResult(s,m){const R=C.rd,q=freeQ(R.qi);if(!q)return;if(!C.local&&s.cr!=null){q.r=s.cr;q.x=whyOf(s)}const ok=m.o===1,D=$("dans"),ch=R.my?R.my.ch:-1;C.fb=true;C.fbUntil=performance.now()+(s.al&&!ok?700:0);D.classList.remove("locked");D.classList.add("fb");D.querySelectorAll("button").forEach(x=>{x.style.animation="none";const i=+x.dataset.i;x.classList.remove("chosen");x.classList.toggle("right",i===q.r);x.classList.toggle("pickedwrong",i===ch&&ch!==q.r)});
   if(R.late&&!R.my){$("rdP").hidden=true;return}
   const fixed=markQi(R.qi,ok);streakAns(ok,D.querySelector(".right"));const pts=m.p,wasOut=C.wasOut2,back=wasOut&&!m.x;C.wasOut2=!!m.x;
   if(ok)stampIt(back?"You're back in!":m.x?"Climbing!":"+"+pts+(pts===1?" block!":" blocks!"),true,back?"Every right answer adds blocks again":m.x?plN(ROPE-m.k,"more step")+" to get out":pts>=10?"As fast as it gets!":fixed?FIXED:pick(GOOD));
@@ -6375,7 +6377,7 @@ function snap(){
   if(H.remote&&FB.on)H.players.forEach(p=>N[p.pid]=[p.name,p.c]);s.N=N;const ev={};H.players.forEach(p=>{if(p.ev&&H.t-p.ev[3]<5)ev[p.pid]=p.ev0?[...p.ev.slice(0,3),...p.ev0.slice(0,3)]:p.ev.slice(0,3)});if(Object.keys(ev).length)s.ev=ev;
   if(H.ban.length)s.bn=H.ban.slice(-20);
   if(H.mode==="classic"&&H.qi>=0){const q=H.qs[H.qi];s.qi=H.qi;s.tl=Math.round(Math.max(0,(H.qt??H.qtime)-H.pt)*10)/10;s.qt=H.qt??H.qtime;if(H.phase==="q"||H.phase==="reveal"||H.phase==="stand")s.q={q:q.q,a:q.a};if(H.phase!=="q"){s.cr=q.r;if(q.x)s.x=q.x}if(H.phase==="q")s.na=Object.keys(H.ans).length}if(H.paused)s.pz=1;
-  if(H.mode==="lava"){s.lv=Math.round(Math.max(-3,H.lavaT??H.lava)*10)/10;if(H.nextTo!=null)s.nl=Math.round(H.nextTo*10)/10;const R=H.rd;if(R&&H.phase==="game")s.rd=[R.n,R.qi,RDS.indexOf(R.st),Math.round(Math.max(0,R.T-R.t)*10)/10,R.T,R.g,R.fin,Object.keys(H.ans).length]}
+  if(H.mode==="lava"){s.lv=Math.round(Math.max(-3,H.lavaT??H.lava)*10)/10;if(H.nextTo!=null)s.nl=Math.round(H.nextTo*10)/10;const R=H.rd;if(R&&H.phase==="game")s.rd=[R.n,R.qi,RDS.indexOf(R.st),Math.round(Math.max(0,R.T-R.t)*10)/10,R.T,R.g,R.fin,Object.keys(H.ans).length];if(R&&H.phase==="game"&&R.st!=="ask"){const q=H.qs[R.qi];s.cr=q.r;if(q.x)s.x=q.x}}
   if(H.mode==="race")s.goal=H.goal||0;
   if(H.mode==="patch")s.tm=H.teams.map(T=>({n:T.n,c:T.c,f:T.f,g:T.g}));
   if(FREE())s.t=Math.round(H.t),s.len=H.len;
@@ -6414,7 +6416,7 @@ async function joinRemote(gid){
         if(m.data==="end"||m.data===null){if(C.snap.ph!=="end")gameGone("Your teacher ended this game.");return}
         if(m.data===false&&C.snap.ph!=="end"){C.recon=true;waitView("Teacher's screen paused","Hang on: the game keeps your score. Don't close this tab.");C.goneT=setTimeout(()=>gameGone("The teacher's screen didn't come back, so this game is over."),180000)}}));}
     grpOff.push(g.on("state",m=>{const d=m.data;if(d&&d.g===gid)cliSnap(d)}));
-    grpOff.push(g.on("setq",m=>{const d=m.data;if(d&&d.g===gid&&Number.isInteger(d.i)&&d.i>=0&&d.i<200&&C){C.cache[d.i]={q:String(d.q),a:(d.a||[]).map(String).slice(0,4),r:+d.r,img:safeImg(d.img),alt:String(d.alt||"").slice(0,120),x:whyOf(d)};C.qn=+d.n||C.qn}}));
+    grpOff.push(g.on("setq",m=>{const d=m.data;if(d&&d.g===gid&&Number.isInteger(d.i)&&d.i>=0&&d.i<200&&C){C.cache[d.i]={q:String(d.q),a:(d.a||[]).map(String).slice(0,4),r:Number.isInteger(d.r)?d.r:-1,img:safeImg(d.img),alt:String(d.alt||"").slice(0,120),x:whyOf(d)};C.qn=+d.n||C.qn}}));
     $("connBack").hidden=false;C.lost=setTimeout(()=>{if(C&&!C.snap)connFail("No game with ID "+gid+" right now. Check the number on the projector.")},6000);
   }catch(_){if(C===me0)connFail("Check the Wi-Fi, then try again. If nobody in your class can join, Pockit may be full. Try again in a few minutes.","Can't connect")}
 }
