@@ -3240,9 +3240,7 @@ html.bigtext #dvPlay .dvtop,html.bigtext #dvPlay .why,html.bigtext #dvTD .tdtop{
 @media(orientation:landscape) and (max-height:520px){#live #dvPlay:has(>.gsc:not([hidden])){display:grid!important;grid-template-columns:minmax(0,38%) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto minmax(0,42%)!important;column-gap:12px;row-gap:6px}#live #dvPlay.haswhy:has(>.gsc:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto minmax(0,24%)!important}#live #dvPlay:has(>.gsc:not([hidden]))>.dvtop{grid-column:1/-1}#live #dvPlay:has(>.gsc:not([hidden]))>.gsc{grid-column:1;grid-row:2/5;height:auto!important;max-height:none!important;min-height:0;margin:0 0 8px 8px!important;width:auto!important}#live #dvPlay:has(>.gsc:not([hidden]))>.qcard{grid-column:2;grid-row:2;margin:0 8px 0 0!important;min-height:0;height:auto!important}#live #dvPlay:has(>.gsc:not([hidden]))>.cont.btn{grid-column:1;grid-row:2/5;align-self:end!important;justify-self:center;z-index:5;width:80%!important;margin:0 0 20px 8px!important}#live #dvPlay:has(>.gsc:not([hidden]))>.cont:not(.btn){display:none}#live #dvPlay:has(>.gsc:not([hidden]))>.dans{grid-column:2;grid-row:4;margin:0 8px 8px 0!important;height:auto!important;min-height:0;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important}#live #dvPlay.haswhy:has(>.gsc:not([hidden]))>.dans{grid-template-rows:minmax(0,1fr)!important}#live #dvPlay:has(>.gsc:not([hidden]))>.dans button{min-height:0!important;font-size:15.5px!important;padding:4px 8px!important}#live #dvPlay:has(>.gsc:not([hidden]))>.dans button::before{width:26px!important;height:26px!important;font-size:14px!important}#live #dvPlay:has(>.gsc:not([hidden]))>.qcard .why{font-size:14px!important}}
 .mmph{display:none!important}@media(max-width:760px){.mmph{display:flex!important}body.stu #mmPocks,body.stu #mmPlus{display:none!important}}
 #vtB.all{flex-wrap:wrap}#vtB .vtm{opacity:.9}
-.brand{display:inline-flex;align-items:center;gap:.3em;white-space:nowrap}
-.brand::before,.strip>b::before{content:"";flex:none;width:1.32em;height:1.32em;background:url(brand/mark.webp) center/100% 100% no-repeat}
-.strip>b{display:inline-flex;align-items:center;gap:.3em}
+.brand{white-space:nowrap}
 .gbar .brand,.strip>b,.hero .brand,#login .brand{color:#3446d8!important;text-shadow:none!important}
 [data-theme="dark"] .brand,[data-theme="dark"] .hero .brand,[data-theme="dark"] .gbar .brand,[data-theme="dark"] #login .brand,[data-theme="dark"] .strip>b,#live.host.ingame .strip>b{color:#fff!important}
 /* sign-up and log-in: the same paper, type and buttons as the rest of the site, with the denim pocket kept */
@@ -3273,7 +3271,7 @@ html.bigtext #dvPlay .dvtop,html.bigtext #dvPlay .why,html.bigtext #dvTD .tdtop{
 .gstB{background:#eef0ff;color:#1b1f3b}.gstB small{color:#4a5070}
 [data-theme="dark"] .gstB{background:#ffffff1c;color:#fff}[data-theme="dark"] .gstB small{color:#dfe3ff}
 </style>
-<script src="sets.js?v=21.4"></script>
+<script src="sets.js?v=21.5"></script>
 <script>
 /*! nameIsBad() - client-side username / nickname filter for kids' games.
  * Approach ported from the ideas in "obscenity" by jo3-l (MIT License,
@@ -5083,7 +5081,7 @@ const scoreOf=p=>H.mode==="classic"?p.score:H.mode==="pick"?p.coins:H.mode==="la
 const QLIM=300,ALIM=120;
 function siteToast(msg,act){let t=document.getElementById("siteToast");if(!t){t=document.createElement("div");t.id="siteToast";t.className="sitetoast label";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),act?7000:Math.max(2600,1200+msg.length*55))}
 const okColor=c=>/^#[0-9a-fA-F]{6}$/.test(c)||isMk(c)||(/^s:[a-z]{2,12}$/.test(c||"")&&SKIN[c.slice(2)])?c:"#ffb703";
-const VER="21.4";
+const VER="21.5";
 async function verCheck(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===VER)return;
   const pg=(document.querySelector(".page.on")||{}).id;if(!["home","dash","shop","pocks","plus","shome"].includes(pg)||(typeof H!=="undefined"&&H&&!H.over)||(typeof C!=="undefined"&&C&&!C.gone&&C.joined)||document.querySelector("dialog[open]")||!$("packOv").hidden||$("homeId").value)return;
   let k={};try{k=JSON.parse(sessionStorage.getItem("pockit-upd")||"{}")||{}}catch(_){}if(k.v===v&&(k.n>=4||Date.now()-k.at<24e4))return;sessionStorage.setItem("pockit-upd",JSON.stringify({v,n:(k.v===v?k.n:0)+1,at:Date.now()}));location.reload()}catch(_){}}
