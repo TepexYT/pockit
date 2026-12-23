@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <header><div><a class="logo" href="./">Pockit</a><a href="./">Open Pockit</a></div></header>
 <main>
 <h1>Schools and IT</h1>
-<p class="date">Last checked December 22, 2026</p>
+<p class="date">Last checked December 23, 2026</p>
 <div class="short">
 <h2>The short version</h2>
 <ul>
@@ -43,6 +43,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <li>Students don't need an account, an email address or Google. They type a Game ID and a nickname.</li>
 <li>No ads, and no advertising or analytics companies.</li>
 <li>One game, Lava Teams, needs no student devices at all.</li>
+<li>Questions the class misses come back during the game, and the results show the first try next to the last. <a href="why.html">Why Pockit</a> has more.</li>
 </ul>
 </div>
 
@@ -72,7 +73,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <ul>
 <li>In a live game: the nickname, answers and score. The teacher keeps the results.</li>
 <li>For homework: the name the student types, their answers and their score.</li>
-<li>Results older than 12 months are deleted the next time the teacher opens Homework or Reports.</li>
+<li>Results older than 12 months are deleted.</li>
 </ul>
 <p>The <a href="privacy.html">privacy page</a> has the full list, with the reason and the time limit for each.</p>
 
@@ -98,6 +99,6 @@ Thank you!</pre>
 <p><button type="button" class="cp" id="cp">Copy the message</button></p>
 </main>
 <script>document.getElementById("cp").onclick=function(){var b=this,t=document.getElementById("msg").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("msg"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Press Ctrl+C to copy"})}</script>
-<footer><div><a href="./">Home</a><a href="sets/">Question sets</a><a href="schools.html">Schools and IT</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span class="by">© 2026 Mursu</span></div></footer>
+<footer><div><a href="./">Home</a><a href="sets/">Question sets</a><a href="why.html">Why Pockit</a><a href="schools.html">Schools and IT</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span class="by">© 2026 Mursu</span></div></footer>
 </body>
 </html>
