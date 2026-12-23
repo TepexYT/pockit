@@ -252,7 +252,7 @@ body:not(.fb) .lgnote.real,body.fb .lgnote.pre{display:none}
       <div class="hstep label"><span class="num">3</span><b>Students join</b><span>They type the ID or scan the code on any device.</span></div>
     </div>
   </section>
-  <div class="foot">Pockit is free for teachers. Students never need an account to play.<nav class="flinks" aria-label="About Pockit"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="schools.html">Schools and IT</a><a href="sets/">Question sets</a><a href="privacy.html#contact">Contact</a></nav><span class="madeby"><img src="av/fox.webp" alt="" width="30" height="30" loading="lazy"><span>Pockit is made by <b data-noi18n>Denim Fox</b></span></span><small style="opacity:.7">Animal art by Kenney and music by Juhani Junkala, cynicmusic and others (CC0). Set pictures: Fluent Emoji by Microsoft (MIT).</small></div>
+  <div class="foot">Pockit is free for teachers. Students never need an account to play.<nav class="flinks" aria-label="About Pockit"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="schools.html">Schools and IT</a><a href="sets/">Question sets</a><a href="privacy.html#contact">Contact</a></nav><span class="madeby"><img src="brand/mursu.webp" alt="" width="30" height="30" loading="lazy"><span>Pockit is made by <b data-noi18n translate="no">Mursu</b></span></span><small style="opacity:.7">Animal art by Kenney and music by Juhani Junkala, cynicmusic and others (CC0). Set pictures: Fluent Emoji by Microsoft (MIT).</small></div>
 </div>
 
 <!-- ================= LOGIN ================= -->
@@ -3276,7 +3276,7 @@ html.bigtext #dvPlay .dvtop,html.bigtext #dvPlay .why,html.bigtext #dvTD .tdtop{
 .madeby{display:flex;align-items:center;justify-content:center;gap:9px;margin:14px auto 10px;font-weight:600;color:var(--ink)}
 .madeby img{width:30px;height:30px}
 </style>
-<script src="sets.js?v=21.2"></script>
+<script src="sets.js?v=21.3"></script>
 <script>
 /*! nameIsBad() - client-side username / nickname filter for kids' games.
  * Approach ported from the ideas in "obscenity" by jo3-l (MIT License,
@@ -5086,7 +5086,7 @@ const scoreOf=p=>H.mode==="classic"?p.score:H.mode==="pick"?p.coins:H.mode==="la
 const QLIM=300,ALIM=120;
 function siteToast(msg,act){let t=document.getElementById("siteToast");if(!t){t=document.createElement("div");t.id="siteToast";t.className="sitetoast label";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.className="tact";b.textContent=act.label;b.onclick=()=>{t.classList.remove("on");act.fn()};t.appendChild(b)}t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),act?7000:Math.max(2600,1200+msg.length*55))}
 const okColor=c=>/^#[0-9a-fA-F]{6}$/.test(c)||isMk(c)||(/^s:[a-z]{2,12}$/.test(c||"")&&SKIN[c.slice(2)])?c:"#ffb703";
-const VER="21.2";
+const VER="21.3";
 async function verCheck(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===VER)return;
   const pg=(document.querySelector(".page.on")||{}).id;if(!["home","dash","shop","pocks","plus","shome"].includes(pg)||(typeof H!=="undefined"&&H&&!H.over)||(typeof C!=="undefined"&&C&&!C.gone&&C.joined)||document.querySelector("dialog[open]")||!$("packOv").hidden||$("homeId").value)return;
   let k={};try{k=JSON.parse(sessionStorage.getItem("pockit-upd")||"{}")||{}}catch(_){}if(k.v===v&&(k.n>=4||Date.now()-k.at<24e4))return;sessionStorage.setItem("pockit-upd",JSON.stringify({v,n:(k.v===v?k.n:0)+1,at:Date.now()}));location.reload()}catch(_){}}
