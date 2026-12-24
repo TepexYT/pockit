@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad · Pockit</title>
+<meta name="description" content="Qué guarda Pockit sobre estudiantes y maestros, para qué y por cuánto tiempo.">
+<link rel="canonical" href="https://tepexyt.github.io/pockit/privacy-es.html">
+<meta property="og:title" content="Privacidad · Pockit"><meta property="og:description" content="Qué guarda Pockit sobre estudiantes y maestros, para qué y por cuánto tiempo."><meta property="og:image" content="https://tepexyt.github.io/pockit/share.jpg"><meta property="og:url" content="https://tepexyt.github.io/pockit/privacy-es.html"><meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/lexend-vi.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Lexend;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/lexend-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Lexend;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/lexend.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fredoka;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/fredoka-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fredoka;font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/fredoka.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#1f2440;--mut:#5b6080;--line:#dfe2f0;--brand:#3446d8;--bg:#f4f5fc;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#eef0ff;--mut:#a9b0dc;--line:#2b3166;--brand:#a9b6ff;--bg:#0e1120;--paper:#171b33}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Lexend,system-ui,sans-serif}
+header{background:#3446d8;color:#fff}header div{max-width:820px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none;font-weight:600}header .logo{font:700 26px Fredoka,Lexend,sans-serif}
+main{max-width:820px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:40px;line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:23px;line-height:1.25;margin:38px 0 8px}p{margin:0 0 12px;max-width:68ch}
+.date{color:var(--mut);font-size:15px;margin-bottom:22px}
+.short{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 24px}.short h2{margin:0 0 8px}
+ul{margin:0 0 12px;padding-left:22px}li{margin:6px 0;max-width:66ch}a{color:var(--brand)}
+.t{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th{font-weight:700;color:var(--mut);font-size:14px}td:first-child{font-weight:600;width:24%}
+@media(max-width:640px){h1{font-size:34px}.short{padding:18px}.t{background:none;border:0;overflow:visible}table{min-width:0}table,tbody,tr,td{display:block;width:auto!important}tr:first-child{display:none}tr{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 10px}td{border:0;padding:3px 0}td:first-child{font-size:17px;margin-bottom:4px}td:nth-child(2)::before{content:"What: "}td:nth-child(3)::before{content:"Why: "}td:nth-child(4)::before{content:"How long: "}td::before{font-weight:600;color:var(--mut)}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer div{max-width:820px;margin:0 auto;padding:22px 20px;display:flex;gap:20px;flex-wrap:wrap;align-items:center}.by{margin-left:auto}
+</style>
+</head>
+<body>
+<header><div><a class="logo" href="./">Pockit</a><a href="./">Abrir Pockit</a></div></header>
+<main>
+<h1>Privacidad</h1>
+<p class="date"><a href="privacy.html" lang="en" hreflang="en">In English</a> · Actualizado el 24 de diciembre de 2026</p>
+<p>Esta es una traducción. Si algo no coincide, vale la página en inglés.</p>
+<div class="short">
+<h2>En pocas palabras</h2>
+<ul>
+<li>Los estudiantes no necesitan cuenta para jugar. Escriben un apodo y el ID del juego.</li>
+<li>No hay anuncios. No vendemos ni alquilamos los datos de nadie, y no lo seguimos en otros sitios web.</li>
+<li>Hay que tener 13 años o más para crear una cuenta. La fecha de nacimiento se revisa en su dispositivo y nunca la guardamos.</li>
+<li>Puede borrar su cuenta, y todo lo que tiene dentro, en Ajustes en cualquier momento.</li>
+</ul>
+</div>
+
+<h2>Qué guardamos</h2>
+<h3>Un estudiante en un juego en vivo</h3>
+<p>El apodo, el personaje, el puntaje, la mejor racha, la respuesta que eligió o escribió en cada pregunta, el primer y el último intento, y un ID al azar para que el juego sepa quién es quién. Sirve para que funcione el juego y para que el maestro vea los resultados.</p>
+<p>El juego en vivo se borra cuando el maestro sale. Si solo cierra la computadora, se borra la próxima vez que abra Pockit allí. El maestro guarda un informe y puede borrarlo cuando quiera. Los informes de más de 12 meses se borran cuando el maestro vuelve a abrir la página de Informes. Si un maestro nunca vuelve, el informe se queda hasta que alguien nos pida borrarlo. Cuando un estudiante organiza un juego para sus amigos, no guardamos los resultados.</p>
+<h3>Un estudiante que hace tarea</h3>
+<p>El nombre que escribe, la respuesta a cada pregunta, el primer y el último intento, el puntaje y cuántas veces jugó. Así el maestro ve quién la hizo y qué repasar. Se guarda hasta que el maestro borre la tarea. La tarea de más de 12 meses se borra cuando el maestro vuelve a abrir la página de Tarea.</p>
+<h3>Quien tiene una cuenta</h3>
+<p>El usuario o el correo, el nombre de pila, si es maestro o estudiante, las fichas, los Pocks y sus nombres, el nivel y las estrellas de los mapas. Los maestros también tienen sus sets, sus tareas, los nombres de sus clases (como "Periodo 2") y sus informes. Se guarda hasta que se borre la cuenta. Las tareas y los informes, como se explica arriba.</p>
+<h3>Quien juega u organiza sin cuenta</h3>
+<p>Un acceso de invitado sin nombre: un ID al azar y las fechas en que se creó y se usó por última vez. Sirve para que el juego acepte respuestas solo del dispositivo que entró.</p>
+<h3>Solo en su dispositivo</h3>
+<p>Los ajustes, el código de adulto, los minutos jugados a solas hoy, las fichas y los sets sin cuenta, sus listas de palabras, los sets recientes, la tarea sin terminar, el último informe y las preguntas falladas. Nosotros nunca los vemos. Se quedan hasta que borre los datos del navegador. Al cerrar sesión se borran el informe, los sets, las listas, la tarea sin terminar y las preguntas falladas.</p>
+<p>De las contraseñas se encarga Google Firebase, el servicio que usamos para entrar. Nosotros no podemos verlas.</p>
+
+<h2>Cómo se protege</h2>
+<ul>
+<li>Todo lo que va entre su dispositivo y Pockit viaja por una conexión cifrada.</li>
+<li>Solo el maestro que organizó el juego puede abrir los resultados, y solo usted puede abrir su cuenta. El servidor de Google lo comprueba cada vez.</li>
+<li>Mientras un juego está en marcha, cualquiera que tenga el ID puede entrar y ver los apodos y los puntajes.</li>
+<li>Nosotros podemos ver la base de datos cuando arreglamos un problema o borramos algo que nos piden. No miramos los resultados de los estudiantes por ninguna otra razón.</li>
+</ul>
+
+<h2>Menores de 13 años</h2>
+<p>No pueden crear una cuenta. Pueden entrar a un juego o a una tarea de su maestro, jugar solos o jugar con amigos, con un apodo. Si cree que un menor de 13 años creó una cuenta, escriba a <a href="mailto:playpockit@gmail.com">playpockit@gmail.com</a> y la borraremos.</p>
+
+<h2>Para padres</h2>
+<p>¿Quiere ver lo que se guardó de su hijo, o que se borre? Pregunte primero al maestro, porque los resultados están en su cuenta: puede mostrárselos y borrarlos. También puede escribirnos. Díganos la escuela, el maestro, la fecha y el apodo, y lo buscaremos. La <a href="parents-es.html">página para padres</a> explica lo demás.</p>
+
+<h2>Empresas que nos ayudan</h2>
+<ul>
+<li><b>Google Firebase</b> guarda las cuentas, los juegos y las tareas. La base de datos está en servidores de Google en Estados Unidos.</li>
+<li><b>GitHub Pages</b> aloja el sitio web.</li>
+</ul>
+<p>Como en cualquier sitio web, pueden ver la dirección de internet del dispositivo que se conecta. No usamos empresas de anuncios ni de análisis.</p>
+
+<h2>Para escuelas</h2>
+<p>Usamos la información de los estudiantes solo para que funcione el juego y para mostrar los resultados al maestro. Si la escuela los considera registros del estudiante, la escuela sigue a cargo de ellos, y los borramos cuando el maestro o la escuela lo pide. Todavía no podemos firmar un acuerdo de privacidad de datos.</p>
+
+<h2 id="contact">Contacto</h2>
+<p>Pockit lo hace Mursu, un estudio pequeño e independiente en Estados Unidos. Escriba a <a href="mailto:playpockit@gmail.com">playpockit@gmail.com</a>, en español o en inglés. Por favor, no envíe contraseñas ni nombres completos de estudiantes.</p>
+</main>
+<footer><div><a href="./">Inicio</a><a href="sets/">Sets de preguntas</a><a href="why.html">Por qué Pockit</a><a href="parents-es.html">Para padres</a><a href="schools.html">Escuelas y TI (en inglés)</a><a href="accessibility.html">Accesibilidad (en inglés)</a><a href="privacy-es.html">Privacidad</a><a href="terms.html">Términos (en inglés)</a><span class="by">© 2026 Mursu</span></div></footer>
+</body>
+</html>

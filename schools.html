@@ -45,6 +45,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <li>No ads, and no advertising or analytics companies.</li>
 <li>One game, Lava Teams, needs no student devices at all.</li>
 <li>Questions the class misses come back during the game, and the results show the first try next to the last. <a href="why.html">Why Pockit</a> has more.</li>
+<li>Pockit is new, and we can't sign a data privacy agreement yet. If your district needs one, it isn't ready for you.</li>
+<li>Want to try it with one class first? Print the <a href="trial.html">one-page trial sheet</a>.</li>
 </ul>
 </div>
 
@@ -54,7 +56,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <tr><th>Address</th><th>What it is for</th></tr>
 <tr><td><code>tepexyt.github.io</code></td><td>The website, pictures and sounds</td></tr>
 <tr><td><code>www.gstatic.com</code></td><td>Google's Firebase scripts</td></tr>
-<tr><td><code>*.firebaseio.com</code></td><td>Live games and homework, over HTTPS and secure websockets (wss)</td></tr>
+<tr><td><code>pockit-bc649-default-rtdb.firebaseio.com</code></td><td>Our database: live games and homework, over HTTPS and secure websockets (wss)</td></tr>
+<tr><td><code>*.firebaseio.com</code></td><td>Google moves the live connection to one of its own servers, with a name like <code>s-usc1b-nss-2100.firebaseio.com</code>. The name changes, so the filter needs the star.</td></tr>
 <tr><td><code>identitytoolkit.googleapis.com</code></td><td>Accounts, and the nameless guest login a student gets when joining</td></tr>
 <tr><td><code>securetoken.googleapis.com</code></td><td>Keeps that login working during the game</td></tr>
 </table></div>
@@ -72,9 +75,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 
 <h2>What is saved about students</h2>
 <ul>
-<li>In a live game: the nickname, answers and score. The teacher keeps the results.</li>
+<li>In a live game: the nickname, the score, and the answer to each question. The teacher keeps the results.</li>
 <li>For homework: the name the student types, their answers and their score.</li>
-<li>The teacher can delete the results of any game right away. Results older than 12 months are deleted when the teacher next opens Reports or Homework.</li>
+<li>The teacher can delete the results of any game right away. Results older than 12 months are deleted when the teacher next opens Reports or Homework. If a teacher never comes back, they stay until someone asks us to delete them.</li>
 <li>When students host a game for friends, we don't keep the results.</li>
 </ul>
 <p>The <a href="privacy.html">privacy page</a> has the full list, with the reason and the time limit for each.</p>
@@ -87,7 +90,13 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}footer d
 <p>Pockit is made by Mursu, a small independent studio. Mursu is a brand name, not a registered company.</p>
 
 <h2>Agreements</h2>
-<p>If your district needs a data privacy agreement signed before using Pockit, email us first at <a href="mailto:playpockit@gmail.com">playpockit@gmail.com</a>.</p>
+<p>We can't sign a data privacy agreement yet, because Mursu isn't a registered company yet. If your district needs one, please wait. Email <a href="mailto:playpockit@gmail.com">playpockit@gmail.com</a> and we'll write to you when we can.</p>
+
+<h2>Rewards for a whole school</h2>
+<p>There's no switch for a whole school yet. Each teacher turns the rewards on or off when starting a game, and Pockit remembers the choice on that computer.</p>
+
+<h2>Accessibility</h2>
+<p>The <a href="accessibility.html">accessibility page</a> says what works and what doesn't yet.</p>
 
 <h2>Teachers: ask your IT team</h2>
 <p>Copy this message and send it to them.</p>
@@ -102,6 +111,6 @@ Thank you!</pre>
 <p><button type="button" class="cp" id="cp">Copy the message</button></p>
 </main>
 <script>document.getElementById("cp").onclick=function(){var b=this,t=document.getElementById("msg").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied ✓"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("msg"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Press Ctrl+C to copy"})}</script>
-<footer><div><a href="./">Home</a><a href="sets/">Question sets</a><a href="why.html">Why Pockit</a><a href="parents.html">Parents and principals</a><a href="schools.html">Schools and IT</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span class="by">© 2026 Mursu</span></div></footer>
+<footer><div><a href="./">Home</a><a href="sets/">Question sets</a><a href="why.html">Why Pockit</a><a href="parents.html">Parents and principals</a><a href="schools.html">Schools and IT</a><a href="accessibility.html">Accessibility</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span class="by">© 2026 Mursu</span></div></footer>
 </body>
 </html>
